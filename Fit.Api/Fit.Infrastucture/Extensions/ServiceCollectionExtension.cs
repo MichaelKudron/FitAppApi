@@ -1,4 +1,5 @@
-﻿using Fit.Domain.Repositories;
+﻿using Fit.Domain.Interfaces;
+using Fit.Domain.Repositories;
 using Fit.Infrastructure.Persistance;
 using Fit.Infrastucture.Repositories;
 using FIt.Application.Interfaces;
@@ -16,6 +17,7 @@ public static class ServiceCollectionExtension
 
         services.AddDbContext<FitDbContext>(o =>
             o.UseSqlServer(cs, sql => sql.EnableRetryOnFailure(5, TimeSpan.FromSeconds(10), null)));
+        services.AddScoped<IExcerciseRepository, ExcerciseRepository>();
 
         // po tym jak FitDbContext implementuje IFitDbContext możesz zrobić po prostu:
         services.AddScoped<IFitDbContext, FitDbContext>();
@@ -24,4 +26,5 @@ public static class ServiceCollectionExtension
 
         return services;
     }
+
 }
