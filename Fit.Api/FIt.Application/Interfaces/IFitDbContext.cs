@@ -7,6 +7,6 @@ namespace FIt.Application.Interfaces
     {
         DbSet<User> Users { get; }
         Task<int> SaveChangesAsync(CancellationToken cancellationToken = default);
-    }
 
+    }
 }
