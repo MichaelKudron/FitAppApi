@@ -13,4 +13,8 @@ public class Workout
     public User User { get; set; }
 
     public ICollection<WorkoutExercise> WorkoutExercises { get; set; }
+
+    //klucz obcy do trainig plan
+    public int? TrainingPlanId { get; set; }
+    public TrainingPlan TrainingPlan { get; set; }
 }
