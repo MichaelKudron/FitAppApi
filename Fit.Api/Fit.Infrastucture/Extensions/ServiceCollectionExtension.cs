@@ -1,4 +1,6 @@
-﻿using Fit.Infrastructure.Persistance;
+﻿using Fit.Domain.Interfaces;
+using Fit.Infrastructure.Persistance;
+using Fit.Infrastucture.Repositories;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -14,7 +16,9 @@ public static class ServiceCollectionExtension
 
         services.AddDbContext<FitDbContext>(o =>
             o.UseSqlServer(cs, sql => sql.EnableRetryOnFailure(5, TimeSpan.FromSeconds(10), null)));
+        services.AddScoped<IExcerciseRepository, ExcerciseRepository>();
 
         return services;
     }
+
 }
