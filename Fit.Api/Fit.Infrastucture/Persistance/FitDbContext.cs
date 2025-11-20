@@ -1,18 +1,16 @@
 ﻿using Fit.Domain.Entities;
+using FIt.Application.Interfaces;
 using Microsoft.EntityFrameworkCore;
 
 namespace Fit.Infrastructure.Persistance;
 
-public class FitDbContext : DbContext
+public class FitDbContext : DbContext, IFitDbContext
 {
     public FitDbContext(DbContextOptions<FitDbContext> options) : base(options) { }
 
     public DbSet<User> Users => Set<User>();
 
-    protected override void OnModelCreating(ModelBuilder modelBuilder)
-    {
-        base.OnModelCreating(modelBuilder);
-        modelBuilder.ApplyConfigurationsFromAssembly(typeof(FitDbContext).Assembly);
-    }
+    public override Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)
+        => base.SaveChangesAsync(cancellationToken);
 }
 

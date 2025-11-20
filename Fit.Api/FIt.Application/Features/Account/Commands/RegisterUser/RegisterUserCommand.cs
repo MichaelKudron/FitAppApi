@@ -10,16 +10,10 @@ namespace FIt.Application.Features.Account.Commands.RegisterUser
     public class RegisterUserCommand : IRequest<AuthResponse>
     {
       
-            public int Id { get; set; }
             public string Name { get; set; }
             public string Email { get; set; }
             public string PhoneNumber { get; set; }
             public string Password { get; set; }
-
-            public bool Visibility { get; set; }
-
-            public DateTime CreatedAt { get; set; }
-
 
     }
 }
