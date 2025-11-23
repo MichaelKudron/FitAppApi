@@ -2,6 +2,7 @@
 using FIt.Application.Features.Account.DTOs;
 using Microsoft.AspNetCore.Mvc;
 using MediatR;
+using FIt.Application.Features.Account.Commands.LoginUser;
 
 namespace Fit.Api.Controllers
 {
@@ -16,12 +17,12 @@ namespace Fit.Api.Controllers
             return Ok(await sender.Send(command));
         }
 
-      //  [HttpPost("login")]
+        [HttpPost("login")]
 
-        //public async Task<ActionResult<AuthResponse>> Login( loginUserQuery)
-        //{
-        //    var userDto = await sender.Send(loginUserQuery);
-        //    return Ok(userDto);
-        //}
-        ///}
-    } } 
+        public async Task<ActionResult<AuthResponse>> Login(LoginUserCommand loginUserCommand)
+        {
+            var userDto = await sender.Send(loginUserCommand);
+            return Ok(userDto);
+        }
+        }
+    }  

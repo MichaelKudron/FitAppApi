@@ -20,4 +20,8 @@
     <ProjectReference Include="..\Fit.Domain\Fit.Domain.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="Features\Account\Queries\" />
+  </ItemGroup>
+
 </Project>
