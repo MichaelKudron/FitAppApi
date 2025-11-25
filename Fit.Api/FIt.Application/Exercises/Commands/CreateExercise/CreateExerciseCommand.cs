@@ -5,7 +5,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace FIt.Application.Exercises.Commands.CreateExercise
+namespace Fit.Application.Exercises.Commands.CreateExercise
 {
     public class CreateExerciseCommand : IRequest
     {

@@ -1,11 +1,11 @@
-﻿using FIt.Application.Interfaces;
+﻿using Fit.Application.Interfaces;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace FIt.Application.Services
+namespace Fit.Application.Services
 {
     public class PasswordHasher : IPasswordHasher
     {

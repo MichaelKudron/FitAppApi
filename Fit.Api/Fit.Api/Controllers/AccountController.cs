@@ -1,5 +1,5 @@
-﻿using FIt.Application.Features.Account.Commands.RegisterUser;
-using FIt.Application.Features.Account.DTOs;
+﻿using Fit.Application.Features.Account.Commands.RegisterUser;
+using Fit.Application.Features.Account.DTOs;
 using Microsoft.AspNetCore.Mvc;
 using MediatR;
 using FIt.Application.Features.Account.Commands.LoginUser;

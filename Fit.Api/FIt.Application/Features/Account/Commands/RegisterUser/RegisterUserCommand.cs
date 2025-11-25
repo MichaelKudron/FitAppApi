@@ -1,11 +1,11 @@
-﻿using FIt.Application.Features.Account.DTOs;
+﻿using Fit.Application.Features.Account.DTOs;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using MediatR;
-namespace FIt.Application.Features.Account.Commands.RegisterUser
+namespace Fit.Application.Features.Account.Commands.RegisterUser
 {
     public class RegisterUserCommand : IRequest<AuthResponse>
     {

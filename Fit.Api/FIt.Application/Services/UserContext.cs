@@ -1,8 +1,8 @@
-﻿using FIt.Application.Features.Account;
-using FIt.Application.Interfaces;
+﻿using Fit.Application.Features.Account;
+using Fit.Application.Interfaces;
 using System.Security.Claims;
 using Microsoft.AspNetCore.Http;
-namespace FIt.Application.Services
+namespace Fit.Application.Services
 {
     public class UserContext(IHttpContextAccessor httpContextAccessor) : IUserContext
     {

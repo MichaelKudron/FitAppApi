@@ -5,8 +5,8 @@ using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
 using System.Security.Cryptography;
 using System.Text;
-using FIt.Application.Interfaces;
-namespace FIt.Application.Services
+using Fit.Application.Interfaces;
+namespace Fit.Application.Services
 {
     public class TokenService(IConfiguration config) : ITokenService
     {

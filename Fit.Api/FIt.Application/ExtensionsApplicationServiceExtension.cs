@@ -1,5 +1,5 @@
-﻿using FIt.Application.Interfaces;
-using FIt.Application.Services;
+﻿using Fit.Application.Interfaces;
+using Fit.Application.Services;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.IdentityModel.Tokens;
@@ -7,7 +7,7 @@ using Microsoft.AspNetCore.Authentication.JwtBearer;
 
 using System.Text;
 
-namespace FIt.Application
+namespace Fit.Application
 {
     public static class AplicationServiceExtension
     {

@@ -1,6 +1,6 @@
 ﻿using Fit.Domain.Entities;
 
-namespace FIt.Application.Interfaces
+namespace Fit.Application.Interfaces
 {
     public interface ITokenService
     {
