@@ -1,4 +1,4 @@
-﻿using FIt.Application.Exercises.Commands.CreateExercise;
+﻿using Fit.Application.Exercises.Commands.CreateExercise;
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
 

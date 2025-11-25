@@ -1,6 +1,6 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
 
-namespace FIt.Application.Extensions;
+namespace Fit.Application.Extensions;
 
 public static class ServiceCollectionExtension
 {

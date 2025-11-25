@@ -1,6 +1,6 @@
 ﻿using Fit.Domain.Entities;
 using Fit.Domain.Repositories;
-using FIt.Application.Interfaces;
+using Fit.Application.Interfaces;
 using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;

@@ -1,6 +1,6 @@
 
 using Fit.Infrastructure.Extensions;
-using FIt.Application;
+using Fit.Application;
 
 var builder = WebApplication.CreateBuilder(args);
 

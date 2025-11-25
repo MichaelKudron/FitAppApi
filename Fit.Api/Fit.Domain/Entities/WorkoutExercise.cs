@@ -1,4 +1,6 @@
-﻿public class WorkoutExercise
+﻿using Fit.Domain.Entities;
+
+public class WorkoutExercise
 {
     public int Id { get; set; }
     public int Order { get; set; } // Kolejność w treningu

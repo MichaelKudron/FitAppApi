@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace FIt.Application.Features.Account.DTOs
+namespace Fit.Application.Features.Account.DTOs
 {
     public class AuthResponse(string accessToken, string refreshToken)
     {

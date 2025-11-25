@@ -1,7 +1,7 @@
 ﻿using Fit.Domain.Entities;
 using Microsoft.EntityFrameworkCore;
 
-namespace FIt.Application.Interfaces
+namespace Fit.Application.Interfaces
 {
     public interface IFitDbContext
     {

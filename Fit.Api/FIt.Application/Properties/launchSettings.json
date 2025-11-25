@@ -1,6 +1,6 @@
 {
   "profiles": {
-    "FIt.Application": {
+    "Fit.Application": {
       "commandName": "Project",
       "launchBrowser": true,
       "environmentVariables": {

@@ -1,6 +1,6 @@
-﻿using FIt.Application.Features.Account;
+﻿using Fit.Application.Features.Account;
 
-namespace FIt.Application.Interfaces
+namespace Fit.Application.Interfaces
 {
     public interface IUserContext
     {
