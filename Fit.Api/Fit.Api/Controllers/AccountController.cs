@@ -2,7 +2,7 @@
 using Fit.Application.Features.Account.DTOs;
 using Microsoft.AspNetCore.Mvc;
 using MediatR;
-using FIt.Application.Features.Account.Commands.LoginUser;
+using Fit.Application.Features.Account.Commands.LoginUser;
 
 namespace Fit.Api.Controllers
 {
