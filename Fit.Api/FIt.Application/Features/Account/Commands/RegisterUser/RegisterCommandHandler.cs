@@ -1,0 +1,49 @@
+﻿using Fit.Domain.Entities;
+using Fit.Application.Features.Account.DTOs;
+using Fit.Application.Interfaces;
+using Fit.Application.Services;
+using MediatR;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using Fit.Domain.Interfaces;
+
+namespace Fit.Application.Features.Account.Commands.RegisterUser
+{
+    public class RegisterCommandHandler
+        (IUserRepository userRepository,
+        IPasswordHasher passwordHasher,
+        ITokenService tokenService
+        ) : IRequestHandler<RegisterUserCommand, AuthResponse>
+    {
+
+        public async Task<AuthResponse> Handle(RegisterUserCommand request, CancellationToken cancellationToken)
+        {
+            if (await userRepository.IsEmailUsedAsync(request.Email))
+                throw new Exception($"Email {request.Email} is in use");
+
+            if (await userRepository.IsPhoneNumberUsedAsync(request.PhoneNumber))
+                throw new Exception($"Phone number {request.PhoneNumber} is in use");
+            
+            User user = new User()
+            {
+                Email  = request.Email,
+                PhoneNumber = request.PhoneNumber,
+                Name = request.Name,
+                 Id = Guid.NewGuid(),
+                CreatedAt = DateTime.UtcNow,
+                PasswordHash = passwordHasher.Hash(request.Password)
+            };
+            var (accessToken, refreshToken) = tokenService.GenerateTokens(user);
+
+            user.RefreshToken = refreshToken;
+            user.RefreshTokenExpires = DateTime.UtcNow.AddDays(30);
+            await userRepository.AddUser(user, cancellationToken);
+
+            return new AuthResponse(accessToken, refreshToken);
+        }
+       
+    }
+}
