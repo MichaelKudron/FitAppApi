@@ -1,5 +1,4 @@
 ﻿using Fit.Domain.Interfaces;
-using Fit.Domain.Repositories;
 using Fit.Infrastructure.Persistance;
 using Fit.Infrastucture.Repositories;
 using Fit.Application.Interfaces;

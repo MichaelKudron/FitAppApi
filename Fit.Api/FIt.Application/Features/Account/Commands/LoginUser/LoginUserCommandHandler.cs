@@ -1,5 +1,4 @@
-﻿using Fit.Domain.Repositories;
-using Fit.Application.Features.Account.DTOs;
+﻿using Fit.Application.Features.Account.DTOs;
 using Fit.Application.Interfaces;
 using Fit.Application.Services;
 using MediatR;
@@ -8,6 +7,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Fit.Domain.Interfaces;
 
 namespace Fit.Application.Features.Account.Commands.LoginUser
 {

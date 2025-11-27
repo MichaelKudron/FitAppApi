@@ -1,5 +1,4 @@
 ﻿using Fit.Domain.Entities;
-using Fit.Domain.Repositories;
 using Fit.Application.Interfaces;
 using Microsoft.EntityFrameworkCore;
 using System;
@@ -7,6 +6,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Fit.Domain.Interfaces;
 
 namespace Fit.Infrastucture.Repositories
 {

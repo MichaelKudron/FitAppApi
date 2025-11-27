@@ -1,5 +1,4 @@
-﻿using Fit.Domain.Entities;
-using System.Collections.Generic;
+﻿using Fit.Domain.Constant;
 namespace Fit.Domain.Entities
 {
     public class Exercise
@@ -7,7 +6,7 @@ namespace Fit.Domain.Entities
         public int Id { get; set; }
         public string Name { get; set; }
         public string Description { get; set; }
-        public string DifficultyLevel { get; set; } // Beginner, Intermediate, Advanced
+        public DifficultyLevel DifficultyLevel { get; set; }
         public string EquipmentRequired { get; set; }
         public string Instructions { get; set; }
 
