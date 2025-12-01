@@ -10,5 +10,7 @@ namespace Fit.Application.Exercises.DTOs
         public DifficultyLevel DifficultyLevel { get; set; }
         public string EquipmentRequired { get; set; }
         public string Instructions { get; set; }
+
+        public int MuscleGroupId { get; set; }
     }
 }

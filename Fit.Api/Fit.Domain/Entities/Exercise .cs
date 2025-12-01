@@ -15,6 +15,6 @@ namespace Fit.Domain.Entities
         public MuscleGroup MuscleGroup { get; set; }
 
         public ICollection<WorkoutExercise> WorkoutExercises { get; set; }
-        public ICollection<ExerciseSet> ExerciseSets { get; set; }
+        //public ICollection<ExerciseSet> ExerciseSets { get; set; }
     }
 }
