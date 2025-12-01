@@ -1,7 +1,8 @@
-﻿using Fit.Domain.Interfaces;
+﻿using Fit.Application.Interfaces;
+using Fit.Domain.Interfaces;
 using Fit.Infrastructure.Persistance;
+using Fit.Infrastructure.Repositories;
 using Fit.Infrastucture.Repositories;
-using Fit.Application.Interfaces;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -27,6 +28,7 @@ public static class ServiceCollectionExtension
 
         services.AddScoped<IMuscleGroupRepository, MuscleGroupRepository>();
 
+        services.AddScoped<IWorkoutRepository, WorkoutRepository>();
 
         return services;
     }
