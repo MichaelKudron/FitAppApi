@@ -8,10 +8,10 @@ namespace Fit.Application.Workouts.Commands.CreateWorkout
         public string Name { get; set; }
         public Guid UserId { get; set; }
 
-        public List<WorkoutExerciseDto> Exercises { get; set; }
+        public List<CreateWorkoutExerciseDto> Exercises { get; set; }
     }
 
-    public class WorkoutExerciseDto
+    public class CreateWorkoutExerciseDto
     {
         public int ExerciseId { get; set; }
         public int Sets { get; set; }

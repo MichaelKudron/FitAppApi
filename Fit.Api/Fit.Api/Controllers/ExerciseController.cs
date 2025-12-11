@@ -5,6 +5,7 @@ using Fit.Application.Exercises.Queries.GetAllExercises; // Upewnij się, że ma
 using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Fit.Application.Common;
 
 namespace Fit.Api.Controllers
 {
@@ -22,7 +23,7 @@ namespace Fit.Api.Controllers
 
         [HttpGet]
         [Authorize]
-        public async Task<ActionResult<IEnumerable<ExerciseDto>>> GetAll([FromQuery] GetAllExercisesQuery getAllExercisesQuery)
+        public async Task<ActionResult<PagedResult<ExerciseDto>>> GetAll([FromQuery] GetAllExercisesQuery getAllExercisesQuery)
         {
             var result = await sender.Send(getAllExercisesQuery);
             return Ok(result);

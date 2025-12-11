@@ -19,7 +19,7 @@ namespace Fit.Infrastucture.Repositories
         }
 
 
-        public async Task<IEnumerable<Exercise>> GetAllAsync(
+        public async Task<(IEnumerable<Exercise> Items, int TotalCount)> GetAllAsync(
         string search,
         int? muscleGroupId,
         int page,
@@ -38,6 +38,7 @@ namespace Fit.Infrastucture.Repositories
                 query = query.Where(e => e.MuscleGroupId == muscleGroupId.Value);
             }
 
+            var totalCount = await query.CountAsync(cancellationToken);
 
             var items = await query
                 .OrderBy(e => e.Name)
@@ -45,7 +46,8 @@ namespace Fit.Infrastucture.Repositories
                 .Take(pageSize)
                 .AsNoTracking()
                 .ToListAsync(cancellationToken);
-            return items;
+
+            return (items, totalCount);
         }
     }
 }

@@ -18,11 +18,26 @@ namespace Fit.Infrastructure.Repositories
             await dbContext.SaveChangesAsync();
         }
 
-        public async Task<IEnumerable<Workout>> GetByUserIdAsync(Guid userId, CancellationToken cancellationToken)
+        public async Task<IEnumerable<Workout>> GetByUserIdAsync(Guid userId, DateTime? startDate, DateTime? endDate, CancellationToken cancellationToken)
         {
-            return await dbContext.Workouts
+            var query = dbContext.Workouts
                 .Where(w => w.UserId == userId)
                 .Include(w => w.WorkoutExercises)
+                .AsQueryable();
+
+            if (startDate.HasValue)
+            {
+                query = query.Where(w => w.WorkoutDate >= startDate.Value);
+            }
+
+            if (endDate.HasValue)
+            {
+                // Include the entire end day
+                var end = endDate.Value.Date.AddDays(1).AddTicks(-1);
+                query = query.Where(w => w.WorkoutDate <= end);
+            }
+
+            return await query
                 .OrderByDescending(w => w.WorkoutDate)
                 .AsNoTracking()
                 .ToListAsync(cancellationToken);
