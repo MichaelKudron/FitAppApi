@@ -1,10 +1,7 @@
 ﻿using Fit.Domain.Entities;
 using Fit.Domain.Interfaces;
 using Fit.Infrastructure.Persistance;
-using Microsoft.EntityFrameworkCore; 
-using System.Collections.Generic;
-using System.Threading;
-using System.Threading.Tasks;
+using Microsoft.EntityFrameworkCore;
 
 namespace Fit.Infrastucture.Repositories
 {
@@ -22,11 +19,33 @@ namespace Fit.Infrastucture.Repositories
         }
 
 
-        public async Task<IEnumerable<Exercise>> GetAllAsync(CancellationToken cancellationToken)
+        public async Task<IEnumerable<Exercise>> GetAllAsync(
+        string search,
+        int? muscleGroupId,
+        int page,
+        int pageSize,
+        CancellationToken cancellationToken)
         {
-            return await dbContext.Exercises
-                .AsNoTracking() 
+            var query = dbContext.Exercises.AsQueryable();
+
+            if (!string.IsNullOrEmpty(search))
+            {
+                query = query.Where(e => e.Name.ToLower().Contains(search.ToLower()));
+            }
+
+            if (muscleGroupId.HasValue && muscleGroupId > 0)
+            {
+                query = query.Where(e => e.MuscleGroupId == muscleGroupId.Value);
+            }
+
+
+            var items = await query
+                .OrderBy(e => e.Name)
+                .Skip((page - 1) * pageSize)
+                .Take(pageSize)
+                .AsNoTracking()
                 .ToListAsync(cancellationToken);
+            return items;
         }
     }
 }

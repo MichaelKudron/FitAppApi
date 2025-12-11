@@ -9,9 +9,9 @@ namespace Fit.Application.Exercises.Queries.GetAllExercises
     {
         public async Task<IEnumerable<ExerciseDto>> Handle(GetAllExercisesQuery request, CancellationToken cancellationToken)
         {
-            var exercises = await excerciseRepository.GetAllAsync(cancellationToken);
+            var exercises = await excerciseRepository.GetAllAsync(request.search, request.muscleGroupId, request.page, request.pageSize, cancellationToken);
 
-      
+
             if (exercises == null) return new List<ExerciseDto>();
 
             return exercises.Select(e => new ExerciseDto
@@ -20,7 +20,7 @@ namespace Fit.Application.Exercises.Queries.GetAllExercises
                 Name = e.Name,
                 Description = e.Description ?? "",
                 DifficultyLevel = e.DifficultyLevel,
-   
+
                 MuscleGroupId = e.MuscleGroupId,
                 EquipmentRequired = e.EquipmentRequired ?? "Standard"
             });
