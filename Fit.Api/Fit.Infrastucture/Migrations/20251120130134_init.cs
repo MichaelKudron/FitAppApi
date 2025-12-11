@@ -6,13 +6,13 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace Fit.Infrastucture.Migrations
 {
     /// <inheritdoc />
-    public partial class init : Migration
+    public partial class Init : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.CreateTable(
-                name: "MuscleGroup",
+                name: "MuscleGroups",
                 columns: table => new
                 {
                     Id = table.Column<int>(type: "int", nullable: false)
@@ -22,7 +22,7 @@ namespace Fit.Infrastucture.Migrations
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_MuscleGroup", x => x.Id);
+                    table.PrimaryKey("PK_MuscleGroups", x => x.Id);
                 });
 
             migrationBuilder.CreateTable(
@@ -67,13 +67,13 @@ namespace Fit.Infrastucture.Migrations
                     table.ForeignKey(
                         name: "FK_Exercises_MuscleGroup_MuscleGroupId",
                         column: x => x.MuscleGroupId,
-                        principalTable: "MuscleGroup",
+                        principalTable: "MuscleGroups",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
                 });
 
             migrationBuilder.CreateTable(
-                name: "Workout",
+                name: "Workouts",
                 columns: table => new
                 {
                     Id = table.Column<int>(type: "int", nullable: false)
@@ -87,7 +87,7 @@ namespace Fit.Infrastucture.Migrations
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_Workout", x => x.Id);
+                    table.PrimaryKey("PK_Workouts", x => x.Id);
                     table.ForeignKey(
                         name: "FK_Workout_Users_UserId1",
                         column: x => x.UserId1,
@@ -97,7 +97,7 @@ namespace Fit.Infrastucture.Migrations
                 });
 
             migrationBuilder.CreateTable(
-                name: "WorkoutExercise",
+                name: "WorkoutExercises",
                 columns: table => new
                 {
                     Id = table.Column<int>(type: "int", nullable: false)
@@ -108,7 +108,7 @@ namespace Fit.Infrastucture.Migrations
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_WorkoutExercise", x => x.Id);
+                    table.PrimaryKey("PK_WorkoutExercises", x => x.Id);
                     table.ForeignKey(
                         name: "FK_WorkoutExercise_Exercises_ExerciseId",
                         column: x => x.ExerciseId,
@@ -118,13 +118,13 @@ namespace Fit.Infrastucture.Migrations
                     table.ForeignKey(
                         name: "FK_WorkoutExercise_Workout_WorkoutId",
                         column: x => x.WorkoutId,
-                        principalTable: "Workout",
+                        principalTable: "Workouts",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
                 });
 
             migrationBuilder.CreateTable(
-                name: "ExerciseSet",
+                name: "ExerciseSets",
                 columns: table => new
                 {
                     Id = table.Column<int>(type: "int", nullable: false)
@@ -139,7 +139,7 @@ namespace Fit.Infrastucture.Migrations
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_ExerciseSet", x => x.Id);
+                    table.PrimaryKey("PK_ExerciseSets", x => x.Id);
                     table.ForeignKey(
                         name: "FK_ExerciseSet_Exercises_ExerciseId",
                         column: x => x.ExerciseId,
@@ -148,7 +148,7 @@ namespace Fit.Infrastucture.Migrations
                     table.ForeignKey(
                         name: "FK_ExerciseSet_WorkoutExercise_WorkoutExerciseId",
                         column: x => x.WorkoutExerciseId,
-                        principalTable: "WorkoutExercise",
+                        principalTable: "WorkoutExercises",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
                 });
@@ -160,27 +160,27 @@ namespace Fit.Infrastucture.Migrations
 
             migrationBuilder.CreateIndex(
                 name: "IX_ExerciseSet_ExerciseId",
-                table: "ExerciseSet",
+                table: "ExerciseSets",
                 column: "ExerciseId");
 
             migrationBuilder.CreateIndex(
                 name: "IX_ExerciseSet_WorkoutExerciseId",
-                table: "ExerciseSet",
+                table: "ExerciseSets",
                 column: "WorkoutExerciseId");
 
             migrationBuilder.CreateIndex(
                 name: "IX_Workout_UserId1",
-                table: "Workout",
+                table: "Workouts",
                 column: "UserId1");
 
             migrationBuilder.CreateIndex(
                 name: "IX_WorkoutExercise_ExerciseId",
-                table: "WorkoutExercise",
+                table: "WorkoutExercises",
                 column: "ExerciseId");
 
             migrationBuilder.CreateIndex(
                 name: "IX_WorkoutExercise_WorkoutId",
-                table: "WorkoutExercise",
+                table: "WorkoutExercises",
                 column: "WorkoutId");
         }
 
@@ -188,19 +188,19 @@ namespace Fit.Infrastucture.Migrations
         protected override void Down(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.DropTable(
-                name: "ExerciseSet");
+                name: "ExerciseSets");
 
             migrationBuilder.DropTable(
-                name: "WorkoutExercise");
+                name: "WorkoutExercises");
 
             migrationBuilder.DropTable(
                 name: "Exercises");
 
             migrationBuilder.DropTable(
-                name: "Workout");
+                name: "Workouts");
 
             migrationBuilder.DropTable(
-                name: "MuscleGroup");
+                name: "MuscleGroups");
 
             migrationBuilder.DropTable(
                 name: "Users");

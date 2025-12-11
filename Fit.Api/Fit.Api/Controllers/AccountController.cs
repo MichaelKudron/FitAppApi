@@ -8,7 +8,7 @@ namespace Fit.Api.Controllers
 {
     [ApiController]
     [Route("api/[controller]")]
-    public class UserController(ISender sender) : ControllerBase
+    public class AccountController(ISender sender) : ControllerBase
     {
         [HttpPost("register")]
 

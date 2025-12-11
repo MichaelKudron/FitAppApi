@@ -15,6 +15,7 @@ public class FitDbContext : DbContext, IFitDbContext
     public DbSet<ExerciseSet> ExerciseSets => Set<ExerciseSet>();
     public DbSet<Workout> Workouts => Set<Workout>();
     public DbSet<WorkoutExercise> WorkoutExercises => Set<WorkoutExercise>();
+    public DbSet<Friendship> Friendships => Set<Friendship>();
 
     public override Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)
         => base.SaveChangesAsync(cancellationToken);
@@ -34,6 +35,24 @@ public class FitDbContext : DbContext, IFitDbContext
             new MuscleGroup { Id = 7, Name = "Brzuch", Description = "Core" },
             new MuscleGroup { Id = 8, Name = "Cardio", Description = "Cardio" }
         );
+
+        // Friendship configuration
+        modelBuilder.Entity<Friendship>()
+            .HasOne(f => f.Requester)
+            .WithMany()
+            .HasForeignKey(f => f.RequesterId)
+            .OnDelete(DeleteBehavior.Restrict);
+
+        modelBuilder.Entity<Friendship>()
+            .HasOne(f => f.Addressee)
+            .WithMany()
+            .HasForeignKey(f => f.AddresseeId)
+            .OnDelete(DeleteBehavior.Restrict);
+
+        // Unique constraint: one friendship per user pair
+        modelBuilder.Entity<Friendship>()
+            .HasIndex(f => new { f.RequesterId, f.AddresseeId })
+            .IsUnique();
     }
 }
 

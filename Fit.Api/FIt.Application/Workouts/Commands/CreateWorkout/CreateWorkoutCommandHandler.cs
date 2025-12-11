@@ -1,50 +1,50 @@
-﻿using Fit.Domain.Entities;
-using Fit.Domain.Interfaces;
+using Fit.Application.Interfaces;
+using Fit.Domain.Entities;
 using MediatR;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Fit.Application.Workouts.Commands.CreateWorkout
 {
-    public class CreateWorkoutCommandHandler(IWorkoutRepository workoutRepository) : IRequestHandler<CreateWorkoutCommand, int>
+    public class CreateWorkoutCommandHandler(IFitDbContext context) : IRequestHandler<CreateWorkoutCommand>
     {
-        public async Task<int> Handle(CreateWorkoutCommand request, CancellationToken cancellationToken)
+        public async Task Handle(CreateWorkoutCommand request, CancellationToken cancellationToken)
         {
             var workout = new Workout
             {
                 Name = request.Name,
+                Notes = request.Notes,
+                DurationMinutes = request.DurationMinutes,
+                WorkoutDate = request.WorkoutDate,
                 UserId = request.UserId,
                 WorkoutExercises = new List<WorkoutExercise>()
             };
 
-            foreach (var dto in request.Exercises)
+            foreach (var exDto in request.Exercises)
             {
                 var workoutExercise = new WorkoutExercise
                 {
-                    ExerciseId = dto.ExerciseId,             
+                    ExerciseId = exDto.ExerciseId,
+                    Order = request.Exercises.IndexOf(exDto) + 1,
                     ExerciseSets = new List<ExerciseSet>()
                 };
 
-                for (int i = 1; i <= dto.Sets; i++)
+                for (int i = 1; i <= exDto.Sets; i++)
                 {
                     workoutExercise.ExerciseSets.Add(new ExerciseSet
                     {
                         SetNumber = i,
-                        Reps = dto.Reps,
-                        RestSeconds = dto.RestSeconds,
-                        Notes = dto.Notes,
-                        Weight = 0
+                        Reps = exDto.Reps,
+                        TargetWeight = exDto.TargetWeight,
+                        RestSeconds = exDto.RestSeconds,
+                        Notes = exDto.Notes ?? "",
+                        Weight = 0 // Default actual weight to 0 until logged
                     });
                 }
 
                 workout.WorkoutExercises.Add(workoutExercise);
             }
 
-            await workoutRepository.CreateAsync(workout);
-            return workout.Id;
+            context.Workouts.Add(workout);
+            await context.SaveChangesAsync(cancellationToken);
         }
     }
 }

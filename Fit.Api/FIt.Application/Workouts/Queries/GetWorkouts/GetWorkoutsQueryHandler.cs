@@ -31,6 +31,7 @@ namespace Fit.Application.Workouts.Queries.GetWorkouts
                     Sets = e.ExerciseSets != null ? e.ExerciseSets.Count : 0,
                     Reps = (e.ExerciseSets != null && e.ExerciseSets.Any()) ? (int)e.ExerciseSets.Average(s => s.Reps) : 0,
                     Weight = (e.ExerciseSets != null && e.ExerciseSets.Any()) ? e.ExerciseSets.Average(s => s.Weight) : 0,
+                    TargetWeight = (e.ExerciseSets != null && e.ExerciseSets.Any()) ? (e.ExerciseSets.Average(s => s.TargetWeight) ?? 0) : 0,
                     RestSeconds = (e.ExerciseSets != null && e.ExerciseSets.Any()) ? (int)e.ExerciseSets.Average(s => s.RestSeconds) : 60
                 }).ToList() ?? new List<WorkoutExerciseDto>()
             });

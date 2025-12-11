@@ -23,6 +23,9 @@ namespace Fit.Infrastructure.Repositories
             var query = dbContext.Workouts
                 .Where(w => w.UserId == userId)
                 .Include(w => w.WorkoutExercises)
+                    .ThenInclude(we => we.ExerciseSets)
+                .Include(w => w.WorkoutExercises)
+                    .ThenInclude(we => we.Exercise)
                 .AsQueryable();
 
             if (startDate.HasValue)

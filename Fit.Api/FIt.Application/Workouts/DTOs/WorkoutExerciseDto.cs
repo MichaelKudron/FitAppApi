@@ -8,6 +8,7 @@ namespace Fit.Application.Workouts.DTOs
         public int Sets { get; set; }
         public int Reps { get; set; }
         public decimal Weight { get; set; }
+        public decimal TargetWeight { get; set; }
         public int? RestSeconds { get; set; }
     }
 }

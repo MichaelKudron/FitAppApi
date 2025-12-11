@@ -22,7 +22,7 @@ namespace Fit.Infrastucture.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
-            modelBuilder.Entity("Exercise", b =>
+            modelBuilder.Entity("Fit.Domain.Entities.Exercise", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -34,9 +34,8 @@ namespace Fit.Infrastucture.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<string>("DifficultyLevel")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                    b.Property<int>("DifficultyLevel")
+                        .HasColumnType("int");
 
                     b.Property<string>("EquipmentRequired")
                         .IsRequired()
@@ -60,16 +59,13 @@ namespace Fit.Infrastucture.Migrations
                     b.ToTable("Exercises");
                 });
 
-            modelBuilder.Entity("ExerciseSet", b =>
+            modelBuilder.Entity("Fit.Domain.Entities.ExerciseSet", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("int");
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
-
-                    b.Property<int?>("ExerciseId")
-                        .HasColumnType("int");
 
                     b.Property<string>("Notes")
                         .IsRequired()
@@ -84,6 +80,9 @@ namespace Fit.Infrastucture.Migrations
                     b.Property<int>("SetNumber")
                         .HasColumnType("int");
 
+                    b.Property<decimal?>("TargetWeight")
+                        .HasColumnType("decimal(18,2)");
+
                     b.Property<decimal>("Weight")
                         .HasColumnType("decimal(18,2)");
 
@@ -92,11 +91,113 @@ namespace Fit.Infrastucture.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("ExerciseId");
-
                     b.HasIndex("WorkoutExerciseId");
 
-                    b.ToTable("ExerciseSet");
+                    b.ToTable("ExerciseSets");
+                });
+
+            modelBuilder.Entity("Fit.Domain.Entities.Friendship", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime?>("AcceptedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<Guid>("AddresseeId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<Guid>("RequesterId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("AddresseeId");
+
+                    b.HasIndex("RequesterId", "AddresseeId")
+                        .IsUnique();
+
+                    b.ToTable("Friendships");
+                });
+
+            modelBuilder.Entity("Fit.Domain.Entities.MuscleGroup", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("MuscleGroups");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Description = "Chest",
+                            Name = "Klatka piersiowa"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Description = "Back",
+                            Name = "Plecy"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Description = "Legs",
+                            Name = "Nogi"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Description = "Shoulders",
+                            Name = "Barki"
+                        },
+                        new
+                        {
+                            Id = 5,
+                            Description = "Arms",
+                            Name = "Biceps"
+                        },
+                        new
+                        {
+                            Id = 6,
+                            Description = "Arms",
+                            Name = "Triceps"
+                        },
+                        new
+                        {
+                            Id = 7,
+                            Description = "Core",
+                            Name = "Brzuch"
+                        },
+                        new
+                        {
+                            Id = 8,
+                            Description = "Cardio",
+                            Name = "Cardio"
+                        });
                 });
 
             modelBuilder.Entity("Fit.Domain.Entities.User", b =>
@@ -150,7 +251,7 @@ namespace Fit.Infrastucture.Migrations
                     b.ToTable("Users");
                 });
 
-            modelBuilder.Entity("MuscleGroup", b =>
+            modelBuilder.Entity("TrainingPlan", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -162,13 +263,22 @@ namespace Fit.Infrastucture.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<int>("DurationWeeks")
+                        .HasColumnType("int");
+
+                    b.Property<bool>("IsTemplate")
+                        .HasColumnType("bit");
+
                     b.Property<string>("Name")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<int>("UserId")
+                        .HasColumnType("int");
+
                     b.HasKey("Id");
 
-                    b.ToTable("MuscleGroup");
+                    b.ToTable("TrainingPlan");
                 });
 
             modelBuilder.Entity("Workout", b =>
@@ -187,13 +297,12 @@ namespace Fit.Infrastucture.Migrations
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("Notes")
-                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<int>("UserId")
+                    b.Property<int?>("TrainingPlanId")
                         .HasColumnType("int");
 
-                    b.Property<Guid>("UserId1")
+                    b.Property<Guid>("UserId")
                         .HasColumnType("uniqueidentifier");
 
                     b.Property<DateTime>("WorkoutDate")
@@ -201,9 +310,11 @@ namespace Fit.Infrastucture.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("UserId1");
+                    b.HasIndex("TrainingPlanId");
 
-                    b.ToTable("Workout");
+                    b.HasIndex("UserId");
+
+                    b.ToTable("Workouts");
                 });
 
             modelBuilder.Entity("WorkoutExercise", b =>
@@ -229,12 +340,12 @@ namespace Fit.Infrastucture.Migrations
 
                     b.HasIndex("WorkoutId");
 
-                    b.ToTable("WorkoutExercise");
+                    b.ToTable("WorkoutExercises");
                 });
 
-            modelBuilder.Entity("Exercise", b =>
+            modelBuilder.Entity("Fit.Domain.Entities.Exercise", b =>
                 {
-                    b.HasOne("MuscleGroup", "MuscleGroup")
+                    b.HasOne("Fit.Domain.Entities.MuscleGroup", "MuscleGroup")
                         .WithMany("Exercises")
                         .HasForeignKey("MuscleGroupId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -243,12 +354,8 @@ namespace Fit.Infrastucture.Migrations
                     b.Navigation("MuscleGroup");
                 });
 
-            modelBuilder.Entity("ExerciseSet", b =>
+            modelBuilder.Entity("Fit.Domain.Entities.ExerciseSet", b =>
                 {
-                    b.HasOne("Exercise", null)
-                        .WithMany("ExerciseSets")
-                        .HasForeignKey("ExerciseId");
-
                     b.HasOne("WorkoutExercise", "WorkoutExercise")
                         .WithMany("ExerciseSets")
                         .HasForeignKey("WorkoutExerciseId")
@@ -258,20 +365,45 @@ namespace Fit.Infrastucture.Migrations
                     b.Navigation("WorkoutExercise");
                 });
 
+            modelBuilder.Entity("Fit.Domain.Entities.Friendship", b =>
+                {
+                    b.HasOne("Fit.Domain.Entities.User", "Addressee")
+                        .WithMany()
+                        .HasForeignKey("AddresseeId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Fit.Domain.Entities.User", "Requester")
+                        .WithMany()
+                        .HasForeignKey("RequesterId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Addressee");
+
+                    b.Navigation("Requester");
+                });
+
             modelBuilder.Entity("Workout", b =>
                 {
+                    b.HasOne("TrainingPlan", "TrainingPlan")
+                        .WithMany("Workouts")
+                        .HasForeignKey("TrainingPlanId");
+
                     b.HasOne("Fit.Domain.Entities.User", "User")
                         .WithMany()
-                        .HasForeignKey("UserId1")
+                        .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.Navigation("TrainingPlan");
 
                     b.Navigation("User");
                 });
 
             modelBuilder.Entity("WorkoutExercise", b =>
                 {
-                    b.HasOne("Exercise", "Exercise")
+                    b.HasOne("Fit.Domain.Entities.Exercise", "Exercise")
                         .WithMany("WorkoutExercises")
                         .HasForeignKey("ExerciseId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -288,16 +420,19 @@ namespace Fit.Infrastucture.Migrations
                     b.Navigation("Workout");
                 });
 
-            modelBuilder.Entity("Exercise", b =>
+            modelBuilder.Entity("Fit.Domain.Entities.Exercise", b =>
                 {
-                    b.Navigation("ExerciseSets");
-
                     b.Navigation("WorkoutExercises");
                 });
 
-            modelBuilder.Entity("MuscleGroup", b =>
+            modelBuilder.Entity("Fit.Domain.Entities.MuscleGroup", b =>
                 {
                     b.Navigation("Exercises");
+                });
+
+            modelBuilder.Entity("TrainingPlan", b =>
+                {
+                    b.Navigation("Workouts");
                 });
 
             modelBuilder.Entity("Workout", b =>

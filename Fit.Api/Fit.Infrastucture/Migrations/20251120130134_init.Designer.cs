@@ -13,7 +13,7 @@ namespace Fit.Infrastucture.Migrations
 {
     [DbContext(typeof(FitDbContext))]
     [Migration("20251120130134_init")]
-    partial class init
+    partial class Init
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -99,7 +99,7 @@ namespace Fit.Infrastucture.Migrations
 
                     b.HasIndex("WorkoutExerciseId");
 
-                    b.ToTable("ExerciseSet");
+                    b.ToTable("ExerciseSets");
                 });
 
             modelBuilder.Entity("Fit.Domain.Entities.User", b =>
@@ -171,7 +171,7 @@ namespace Fit.Infrastucture.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("MuscleGroup");
+                    b.ToTable("MuscleGroups");
                 });
 
             modelBuilder.Entity("Workout", b =>
@@ -206,7 +206,7 @@ namespace Fit.Infrastucture.Migrations
 
                     b.HasIndex("UserId1");
 
-                    b.ToTable("Workout");
+                    b.ToTable("Workouts");
                 });
 
             modelBuilder.Entity("WorkoutExercise", b =>
@@ -232,7 +232,7 @@ namespace Fit.Infrastucture.Migrations
 
                     b.HasIndex("WorkoutId");
 
-                    b.ToTable("WorkoutExercise");
+                    b.ToTable("WorkoutExercises");
                 });
 
             modelBuilder.Entity("Exercise", b =>
