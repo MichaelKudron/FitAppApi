@@ -129,6 +129,244 @@ namespace Fit.Infrastucture.Migrations
                     b.ToTable("Friendships");
                 });
 
+            modelBuilder.Entity("Fit.Domain.Entities.MicronutrientDefinition", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("ExternalKey")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Key")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Unit")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("MicronutrientDefinitions");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 2,
+                            ExternalKey = "vitamin-a_100g",
+                            Key = "vitamin_a",
+                            Name = "Vitamin A",
+                            Unit = "µg"
+                        },
+                        new
+                        {
+                            Id = 1,
+                            ExternalKey = "vitamin-c_100g",
+                            Key = "vitamin_c",
+                            Name = "Vitamin C",
+                            Unit = "mg"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            ExternalKey = "vitamin-d_100g",
+                            Key = "vitamin_d",
+                            Name = "Vitamin D",
+                            Unit = "µg"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            ExternalKey = "vitamin-e_100g",
+                            Key = "vitamin_e",
+                            Name = "Vitamin E",
+                            Unit = "mg"
+                        },
+                        new
+                        {
+                            Id = 5,
+                            ExternalKey = "vitamin-k_100g",
+                            Key = "vitamin_k",
+                            Name = "Vitamin K",
+                            Unit = "µg"
+                        },
+                        new
+                        {
+                            Id = 6,
+                            ExternalKey = "vitamin-b1_100g",
+                            Key = "vitamin_b1",
+                            Name = "Vitamin B1 (Thiamin)",
+                            Unit = "mg"
+                        },
+                        new
+                        {
+                            Id = 7,
+                            ExternalKey = "vitamin-b2_100g",
+                            Key = "vitamin_b2",
+                            Name = "Vitamin B2 (Riboflavin)",
+                            Unit = "mg"
+                        },
+                        new
+                        {
+                            Id = 8,
+                            ExternalKey = "vitamin-pp_100g",
+                            Key = "vitamin_pp",
+                            Name = "Vitamin B3 (Niacin, PP)",
+                            Unit = "mg"
+                        },
+                        new
+                        {
+                            Id = 9,
+                            ExternalKey = "vitamin-b5_100g",
+                            Key = "vitamin_b5",
+                            Name = "Vitamin B5 (Pantothenic)",
+                            Unit = "mg"
+                        },
+                        new
+                        {
+                            Id = 10,
+                            ExternalKey = "vitamin-b6_100g",
+                            Key = "vitamin_b6",
+                            Name = "Vitamin B6",
+                            Unit = "mg"
+                        },
+                        new
+                        {
+                            Id = 11,
+                            ExternalKey = "vitamin-b9_100g",
+                            Key = "vitamin_b9",
+                            Name = "Vitamin B9 (Folate)",
+                            Unit = "µg"
+                        },
+                        new
+                        {
+                            Id = 12,
+                            ExternalKey = "vitamin-b12_100g",
+                            Key = "vitamin_b12",
+                            Name = "Vitamin B12",
+                            Unit = "µg"
+                        },
+                        new
+                        {
+                            Id = 13,
+                            ExternalKey = "calcium_100g",
+                            Key = "calcium",
+                            Name = "Calcium",
+                            Unit = "mg"
+                        },
+                        new
+                        {
+                            Id = 14,
+                            ExternalKey = "iron_100g",
+                            Key = "iron",
+                            Name = "Iron",
+                            Unit = "mg"
+                        },
+                        new
+                        {
+                            Id = 15,
+                            ExternalKey = "magnesium_100g",
+                            Key = "magnesium",
+                            Name = "Magnesium",
+                            Unit = "mg"
+                        },
+                        new
+                        {
+                            Id = 16,
+                            ExternalKey = "phosphorus_100g",
+                            Key = "phosphorus",
+                            Name = "Phosphorus",
+                            Unit = "mg"
+                        },
+                        new
+                        {
+                            Id = 17,
+                            ExternalKey = "potassium_100g",
+                            Key = "potassium",
+                            Name = "Potassium",
+                            Unit = "mg"
+                        },
+                        new
+                        {
+                            Id = 18,
+                            ExternalKey = "sodium_100g",
+                            Key = "sodium",
+                            Name = "Sodium",
+                            Unit = "mg"
+                        },
+                        new
+                        {
+                            Id = 19,
+                            ExternalKey = "zinc_100g",
+                            Key = "zinc",
+                            Name = "Zinc",
+                            Unit = "mg"
+                        },
+                        new
+                        {
+                            Id = 20,
+                            ExternalKey = "copper_100g",
+                            Key = "copper",
+                            Name = "Copper",
+                            Unit = "mg"
+                        },
+                        new
+                        {
+                            Id = 21,
+                            ExternalKey = "manganese_100g",
+                            Key = "manganese",
+                            Name = "Manganese",
+                            Unit = "mg"
+                        },
+                        new
+                        {
+                            Id = 22,
+                            ExternalKey = "selenium_100g",
+                            Key = "selenium",
+                            Name = "Selenium",
+                            Unit = "µg"
+                        },
+                        new
+                        {
+                            Id = 23,
+                            ExternalKey = "iodine_100g",
+                            Key = "iodine",
+                            Name = "Iodine",
+                            Unit = "µg"
+                        },
+                        new
+                        {
+                            Id = 24,
+                            ExternalKey = "fluoride_100g",
+                            Key = "fluoride",
+                            Name = "Fluoride",
+                            Unit = "mg"
+                        },
+                        new
+                        {
+                            Id = 25,
+                            ExternalKey = "chromium_100g",
+                            Key = "chromium",
+                            Name = "Chromium",
+                            Unit = "µg"
+                        },
+                        new
+                        {
+                            Id = 26,
+                            ExternalKey = "molybdenum_100g",
+                            Key = "molybdenum",
+                            Name = "Molybdenum",
+                            Unit = "µg"
+                        });
+                });
+
             modelBuilder.Entity("Fit.Domain.Entities.MuscleGroup", b =>
                 {
                     b.Property<int>("Id")
@@ -198,6 +436,128 @@ namespace Fit.Infrastucture.Migrations
                             Description = "Cardio",
                             Name = "Cardio"
                         });
+                });
+
+            modelBuilder.Entity("Fit.Domain.Entities.Product", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Barcode")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<decimal>("BaseAmount")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<int>("BaseUnit")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Brand")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<decimal>("Carbs")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<string>("Category")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("ExternalId")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("ExternalRawJson")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTimeOffset?>("ExternalSyncedAtUtc")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<decimal>("Fat")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<decimal?>("Fiber")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<bool>("IsPublic")
+                        .HasColumnType("bit");
+
+                    b.Property<decimal>("Kcal")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<Guid?>("OwnerUserId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<decimal>("Protein")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<decimal?>("Salt")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<decimal?>("SaturatedFat")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<int>("Source")
+                        .HasColumnType("int");
+
+                    b.Property<decimal?>("Sugar")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Products");
+                });
+
+            modelBuilder.Entity("Fit.Domain.Entities.ProductMicronutrient", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<decimal>("Amount")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<int>("MicronutrientDefinitionId")
+                        .HasColumnType("int");
+
+                    b.Property<Guid>("ProductId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("MicronutrientDefinitionId");
+
+                    b.HasIndex("ProductId");
+
+                    b.ToTable("ProductMicronutrients");
+                });
+
+            modelBuilder.Entity("Fit.Domain.Entities.ProductServing", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<decimal>("AmountInGrams")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<bool>("IsDefault")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<Guid>("ProductId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ProductId");
+
+                    b.ToTable("ProductServings");
                 });
 
             modelBuilder.Entity("Fit.Domain.Entities.User", b =>
@@ -384,6 +744,36 @@ namespace Fit.Infrastucture.Migrations
                     b.Navigation("Requester");
                 });
 
+            modelBuilder.Entity("Fit.Domain.Entities.ProductMicronutrient", b =>
+                {
+                    b.HasOne("Fit.Domain.Entities.MicronutrientDefinition", "MicronutrientDefinition")
+                        .WithMany()
+                        .HasForeignKey("MicronutrientDefinitionId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Fit.Domain.Entities.Product", "Product")
+                        .WithMany("Micronutrients")
+                        .HasForeignKey("ProductId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("MicronutrientDefinition");
+
+                    b.Navigation("Product");
+                });
+
+            modelBuilder.Entity("Fit.Domain.Entities.ProductServing", b =>
+                {
+                    b.HasOne("Fit.Domain.Entities.Product", "Product")
+                        .WithMany("Servings")
+                        .HasForeignKey("ProductId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Product");
+                });
+
             modelBuilder.Entity("Workout", b =>
                 {
                     b.HasOne("TrainingPlan", "TrainingPlan")
@@ -428,6 +818,13 @@ namespace Fit.Infrastucture.Migrations
             modelBuilder.Entity("Fit.Domain.Entities.MuscleGroup", b =>
                 {
                     b.Navigation("Exercises");
+                });
+
+            modelBuilder.Entity("Fit.Domain.Entities.Product", b =>
+                {
+                    b.Navigation("Micronutrients");
+
+                    b.Navigation("Servings");
                 });
 
             modelBuilder.Entity("TrainingPlan", b =>

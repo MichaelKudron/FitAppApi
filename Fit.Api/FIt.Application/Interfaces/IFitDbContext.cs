@@ -12,6 +12,10 @@ namespace Fit.Application.Interfaces
         DbSet<Workout> Workouts { get; }
         DbSet<WorkoutExercise> WorkoutExercises { get; }
         DbSet<Friendship> Friendships { get; }
+        DbSet<Product> Products { get; }
+        DbSet<ProductServing> ProductServings { get; }
+        DbSet<MicronutrientDefinition> MicronutrientDefinitions { get; }
+        DbSet<ProductMicronutrient> ProductMicronutrients { get; }
 
         Task<int> SaveChangesAsync(CancellationToken cancellationToken = default);
 

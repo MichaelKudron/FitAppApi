@@ -16,6 +16,13 @@ public class FitDbContext : DbContext, IFitDbContext
     public DbSet<Workout> Workouts => Set<Workout>();
     public DbSet<WorkoutExercise> WorkoutExercises => Set<WorkoutExercise>();
     public DbSet<Friendship> Friendships => Set<Friendship>();
+    public DbSet<Product> Products => Set<Product>();
+    public DbSet<ProductServing> ProductServings => Set<ProductServing>();
+
+
+    public DbSet<MicronutrientDefinition> MicronutrientDefinitions => Set<MicronutrientDefinition>();
+    public DbSet<ProductMicronutrient> ProductMicronutrients => Set<ProductMicronutrient>();
+
 
     public override Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)
         => base.SaveChangesAsync(cancellationToken);
@@ -35,6 +42,35 @@ public class FitDbContext : DbContext, IFitDbContext
             new MuscleGroup { Id = 7, Name = "Brzuch", Description = "Core" },
             new MuscleGroup { Id = 8, Name = "Cardio", Description = "Cardio" }
         );
+        modelBuilder.Entity<MicronutrientDefinition>().HasData(
+            new MicronutrientDefinition { Id = 2, Key = "vitamin_a", Name = "Vitamin A", Unit = "µg", ExternalKey = "vitamin-a_100g" },
+            new MicronutrientDefinition { Id = 1, Key = "vitamin_c", Name = "Vitamin C", Unit = "mg", ExternalKey = "vitamin-c_100g" },
+            new MicronutrientDefinition { Id = 3, Key = "vitamin_d", Name = "Vitamin D", Unit = "µg", ExternalKey = "vitamin-d_100g" },
+            new MicronutrientDefinition { Id = 4, Key = "vitamin_e", Name = "Vitamin E", Unit = "mg", ExternalKey = "vitamin-e_100g" },
+            new MicronutrientDefinition { Id = 5, Key = "vitamin_k", Name = "Vitamin K", Unit = "µg", ExternalKey = "vitamin-k_100g" },
+            new MicronutrientDefinition { Id = 6, Key = "vitamin_b1", Name = "Vitamin B1 (Thiamin)", Unit = "mg", ExternalKey = "vitamin-b1_100g" },
+            new MicronutrientDefinition { Id = 7, Key = "vitamin_b2", Name = "Vitamin B2 (Riboflavin)", Unit = "mg", ExternalKey = "vitamin-b2_100g" },
+            new MicronutrientDefinition { Id = 8, Key = "vitamin_pp", Name = "Vitamin B3 (Niacin, PP)", Unit = "mg", ExternalKey = "vitamin-pp_100g" },
+            new MicronutrientDefinition { Id = 9, Key = "vitamin_b5", Name = "Vitamin B5 (Pantothenic)", Unit = "mg", ExternalKey = "vitamin-b5_100g" },
+            new MicronutrientDefinition { Id = 10, Key = "vitamin_b6", Name = "Vitamin B6", Unit = "mg", ExternalKey = "vitamin-b6_100g" },
+            new MicronutrientDefinition { Id = 11, Key = "vitamin_b9", Name = "Vitamin B9 (Folate)", Unit = "µg", ExternalKey = "vitamin-b9_100g" },
+            new MicronutrientDefinition { Id = 12, Key = "vitamin_b12", Name = "Vitamin B12", Unit = "µg", ExternalKey = "vitamin-b12_100g" },
+            new MicronutrientDefinition { Id = 13, Key = "calcium", Name = "Calcium", Unit = "mg", ExternalKey = "calcium_100g" },
+            new MicronutrientDefinition { Id = 14, Key = "iron", Name = "Iron", Unit = "mg", ExternalKey = "iron_100g" },
+            new MicronutrientDefinition { Id = 15, Key = "magnesium", Name = "Magnesium", Unit = "mg", ExternalKey = "magnesium_100g" },
+            new MicronutrientDefinition { Id = 16, Key = "phosphorus", Name = "Phosphorus", Unit = "mg", ExternalKey = "phosphorus_100g" },
+            new MicronutrientDefinition { Id = 17, Key = "potassium", Name = "Potassium", Unit = "mg", ExternalKey = "potassium_100g" },
+            new MicronutrientDefinition { Id = 18, Key = "sodium", Name = "Sodium", Unit = "mg", ExternalKey = "sodium_100g" },
+            new MicronutrientDefinition { Id = 19, Key = "zinc", Name = "Zinc", Unit = "mg", ExternalKey = "zinc_100g" },
+            new MicronutrientDefinition { Id = 20, Key = "copper", Name = "Copper", Unit = "mg", ExternalKey = "copper_100g" },
+            new MicronutrientDefinition { Id = 21, Key = "manganese", Name = "Manganese", Unit = "mg", ExternalKey = "manganese_100g" },
+            new MicronutrientDefinition { Id = 22, Key = "selenium", Name = "Selenium", Unit = "µg", ExternalKey = "selenium_100g" },
+            new MicronutrientDefinition { Id = 23, Key = "iodine", Name = "Iodine", Unit = "µg", ExternalKey = "iodine_100g" },
+            new MicronutrientDefinition { Id = 24, Key = "fluoride", Name = "Fluoride", Unit = "mg", ExternalKey = "fluoride_100g" },
+            new MicronutrientDefinition { Id = 25, Key = "chromium", Name = "Chromium", Unit = "µg", ExternalKey = "chromium_100g" },
+            new MicronutrientDefinition { Id = 26, Key = "molybdenum", Name = "Molybdenum", Unit = "µg", ExternalKey = "molybdenum_100g" }
+);
+
 
         // Friendship configuration
         modelBuilder.Entity<Friendship>()
