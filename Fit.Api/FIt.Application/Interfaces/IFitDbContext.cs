@@ -6,6 +6,17 @@ namespace Fit.Application.Interfaces
     public interface IFitDbContext
     {
         DbSet<User> Users { get; }
+        DbSet<Exercise> Exercises { get; }
+        DbSet<MuscleGroup> MuscleGroups { get; }
+        DbSet<ExerciseSet> ExerciseSets { get; }
+        DbSet<Workout> Workouts { get; }
+        DbSet<WorkoutExercise> WorkoutExercises { get; }
+        DbSet<Friendship> Friendships { get; }
+        DbSet<Product> Products { get; }
+        DbSet<ProductServing> ProductServings { get; }
+        DbSet<MicronutrientDefinition> MicronutrientDefinitions { get; }
+        DbSet<ProductMicronutrient> ProductMicronutrients { get; }
+
         Task<int> SaveChangesAsync(CancellationToken cancellationToken = default);
 
     }

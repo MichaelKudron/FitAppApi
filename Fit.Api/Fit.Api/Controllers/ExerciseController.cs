@@ -1,10 +1,11 @@
 ﻿using Fit.Application.Exercises.Commands.CreateExercise;
 using Fit.Application.Exercises.Commands.GetExerciseByIdCommand;
-using Fit.Application.Exercises.Queries.GetAllExercises; // Upewnij się, że masz ten using
 using Fit.Application.Exercises.DTOs;
+using Fit.Application.Exercises.Queries.GetAllExercises; // Upewnij się, że masz ten using
 using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Fit.Application.Common;
 
 namespace Fit.Api.Controllers
 {
@@ -22,10 +23,9 @@ namespace Fit.Api.Controllers
 
         [HttpGet]
         [Authorize]
-        public async Task<ActionResult<IEnumerable<ExerciseDto>>> GetAll()
+        public async Task<ActionResult<PagedResult<ExerciseDto>>> GetAll([FromQuery] GetAllExercisesQuery getAllExercisesQuery)
         {
-            var query = new GetAllExercisesQuery();
-            var result = await sender.Send(query);
+            var result = await sender.Send(getAllExercisesQuery);
             return Ok(result);
         }
 

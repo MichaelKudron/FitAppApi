@@ -1,13 +1,14 @@
 ﻿using Fit.Application.Interfaces;
 using Fit.Application.Services;
+using Fit.Infrastructure.Services;
+using FIt.Application.Interfaces;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.IdentityModel.Tokens;
-using Microsoft.AspNetCore.Authentication.JwtBearer;
-
 using System.Text;
 
-namespace Fit.Application
+namespace FIt.Application.Extensions
 {
     public static class AplicationServiceExtension
     {
@@ -16,7 +17,12 @@ namespace Fit.Application
             var assembly = typeof(AplicationServiceExtension).Assembly;
 
             services.AddScoped<ITokenService, TokenService>();
+            services.AddScoped<IUserContext, UserContext>();
+            services.AddScoped<IBarcodeReaderService, BarcodeReaderService>();
+            services.AddScoped<IPasswordHasher, PasswordHasher>();
 
+            services.AddMediatR(cfg => cfg.RegisterServicesFromAssembly(assembly));
+            services.AddScoped<IBarcodeReaderService, BarcodeReaderService>();
             services
             .AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
             .AddJwtBearer(opt =>
@@ -39,8 +45,7 @@ namespace Fit.Application
 
             services.AddHttpContextAccessor();
 
-            services.AddScoped<IUserContext, UserContext>();
-            services.AddScoped<IPasswordHasher, PasswordHasher>();
+            
 
 
             return services;

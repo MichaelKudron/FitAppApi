@@ -8,6 +8,7 @@ namespace Fit.Domain.Entities
         public int SetNumber { get; set; }
         public int Reps { get; set; }
         public decimal Weight { get; set; } // w kg
+        public decimal? TargetWeight { get; set; } // w kg
         public int RestSeconds { get; set; }
         public string Notes { get; set; }
 

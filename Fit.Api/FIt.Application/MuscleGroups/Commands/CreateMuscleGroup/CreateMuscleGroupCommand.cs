@@ -9,9 +9,9 @@ namespace Fit.Application.MuscleGroups.Commands.CreateMuscleGroup
 {
     public class CreateMuscleGroupCommand : IRequest
     {
-        public string Name { get; set; } // Chest, Back, Legs, etc.
-        public string Description { get; set; }
+        public string Name { get; set; } = default!; // Chest, Back, Legs, etc.
+        public string Description { get; set; } = default!;
 
-        public List<int> ExercisesIds { get; set; }
+        public List<int> ExercisesIds { get; set; } = new();
     }
 }

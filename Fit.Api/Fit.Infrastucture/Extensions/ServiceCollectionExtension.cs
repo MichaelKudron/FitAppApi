@@ -1,7 +1,9 @@
 ﻿using Fit.Application.Interfaces;
 using Fit.Domain.Interfaces;
+using Fit.Infrastructure.External.OpenFoodFacts;
 using Fit.Infrastructure.Persistance;
 using Fit.Infrastructure.Repositories;
+using Fit.Infrastructure.Services;
 using Fit.Infrastucture.Repositories;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
@@ -19,6 +21,11 @@ public static class ServiceCollectionExtension
             o.UseSqlServer(cs, sql => sql.EnableRetryOnFailure(5, TimeSpan.FromSeconds(10), null)));
         services.AddScoped<IExcerciseRepository, ExcerciseRepository>();
 
+        services.AddHttpClient<OpenFoodFactsClient>(client =>
+        {
+            client.BaseAddress = new Uri("https://world.openfoodfacts.org");
+        });
+
         // po tym jak FitDbContext implementuje IFitDbContext możesz zrobić po prostu:
         services.AddScoped<IFitDbContext, FitDbContext>();
 
@@ -29,6 +36,12 @@ public static class ServiceCollectionExtension
         services.AddScoped<IMuscleGroupRepository, MuscleGroupRepository>();
 
         services.AddScoped<IWorkoutRepository, WorkoutRepository>();
+
+        services.AddScoped<IProductRepository, ProductRepository>();
+        services.AddScoped<IProductBarcodeService, ProductBarcodeService>();
+
+        services.AddScoped<IMicronutrientDefinitionRepository, MicronutrientDefinitionRepository>();
+
 
         return services;
     }

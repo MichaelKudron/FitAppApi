@@ -35,12 +35,12 @@ namespace Fit.Api.Controllers
 
         [HttpGet]
         [Authorize]
-        public async Task<ActionResult<IEnumerable<WorkoutDto>>> GetAll()
+        public async Task<ActionResult<IEnumerable<WorkoutDto>>> GetAll([FromQuery] GetWorkoutsQuery query)
         {
             var userIdString = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
             if (!Guid.TryParse(userIdString, out var userId)) return Unauthorized();
 
-            var query = new GetWorkoutsQuery { UserId = userId };
+            query.UserId = userId;
             var result = await sender.Send(query);
             return Ok(result);
         }

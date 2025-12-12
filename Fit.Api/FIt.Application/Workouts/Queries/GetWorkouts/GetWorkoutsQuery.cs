@@ -8,5 +8,7 @@ namespace Fit.Application.Workouts.Queries.GetWorkouts
     public class GetWorkoutsQuery : IRequest<IEnumerable<WorkoutDto>>
     {
         public Guid UserId { get; set; }
+        public DateTime? StartDate { get; set; }
+        public DateTime? EndDate { get; set; }
     }
 }

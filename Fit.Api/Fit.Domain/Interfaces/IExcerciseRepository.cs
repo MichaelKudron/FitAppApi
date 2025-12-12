@@ -6,7 +6,12 @@ namespace Fit.Domain.Interfaces
     {
         Task CreateAsync(Exercise exercise);
         Task<Exercise?> GetExerciseById(int id, CancellationToken cancellationToken);
-        Task<IEnumerable<Exercise>> GetAllAsync(CancellationToken cancellationToken);
+        Task<(IEnumerable<Exercise> Items, int TotalCount)> GetAllAsync(
+        string search,
+        int? muscleGroupId,
+        int page,
+        int pageSize,
+        CancellationToken cancellationToken);
     }
 
 }

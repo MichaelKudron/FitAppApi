@@ -8,5 +8,6 @@ namespace Fit.Application.Workouts.DTOs
         public string Name { get; set; }
         public DateTime Date { get; set; }
         public int ExercisesCount { get; set; }
+        public List<WorkoutExerciseDto> Exercises { get; set; } = new();
     }
 }
