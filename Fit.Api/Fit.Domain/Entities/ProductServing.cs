@@ -17,10 +17,10 @@ namespace Fit.Domain.Entities
         public string Name { get; set; } = default!;
 
         // Ile gramów/ml odpowiada 1 takiej porcji
-        public decimal AmountInGrams { get; set; }
+        public decimal AmountInBaseUnits { get; set; }
 
         // Czy ta porcja jest domyślna w UI (np. „1 sztuka”)
-        public bool IsDefault { get; set; }
+        public bool IsDefault { get; set; } = false;
     }
 
 }

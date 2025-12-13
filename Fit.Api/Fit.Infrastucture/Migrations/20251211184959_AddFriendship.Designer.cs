@@ -9,7 +9,7 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 
 #nullable disable
 
-namespace Fit.Infrastucture.Migrations
+namespace Fit.Infrastructure.Migrations
 {
     [DbContext(typeof(FitDbContext))]
     [Migration("20251211184959_AddFriendship")]

@@ -4,7 +4,7 @@
 
 #pragma warning disable CA1814 // Prefer jagged arrays over multidimensional
 
-namespace Fit.Infrastucture.Migrations
+namespace Fit.Infrastructure.Migrations
 {
     /// <inheritdoc />
     public partial class microseed : Migration

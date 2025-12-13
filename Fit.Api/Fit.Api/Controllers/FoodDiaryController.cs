@@ -1,0 +1,66 @@
+using Fit.Application.FoodDiary.Commands.AddDiaryEntry;
+using Fit.Application.FoodDiary.Commands.DeleteDiaryEntry;
+using Fit.Application.FoodDiary.Commands.UpdateDiaryEntry;
+using Fit.Application.FoodDiary.DTOs;
+using Fit.Application.FoodDiary.Queries.GetDailyDiary;
+using MediatR;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+
+namespace Fit.Api.Controllers;
+
+[ApiController]
+[Route("api/[controller]")]
+[Authorize]
+public class FoodDiaryController : ControllerBase
+{
+    private readonly IMediator _mediator;
+
+    public FoodDiaryController(IMediator mediator)
+    {
+        _mediator = mediator;
+    }
+
+    /// <summary>
+    /// Dodaje wpis do dziennika spożycia (produkt lub danie)
+    /// </summary>
+    [HttpPost]
+    public async Task<ActionResult<Guid>> AddEntry([FromBody] AddFoodDiaryEntryCommand command)
+    {
+        var entryId = await _mediator.Send(command);
+        return Ok(entryId);
+    }
+
+    /// <summary>
+    /// Pobiera dziennik spożycia dla konkretnego dnia
+    /// </summary>
+    [HttpGet("{date}")]
+    public async Task<ActionResult<DailySummaryDto>> GetDailyDiary(DateOnly date)
+    {
+        var query = new GetDailyDiaryQuery { Date = date };
+        var summary = await _mediator.Send(query);
+        return Ok(summary);
+    }
+
+    /// <summary>
+    /// Aktualizuje wpis w dzienniku
+    /// </summary>
+    [HttpPut("{entryId}")]
+    public async Task<ActionResult> UpdateEntry(Guid entryId, [FromBody] UpdateFoodDiaryEntryCommand command)
+    {
+        command.EntryId = entryId;
+        await _mediator.Send(command);
+        return NoContent();
+    }
+
+    /// <summary>
+    /// Usuwa wpis z dziennika
+    /// </summary>
+    [HttpDelete("{entryId}")]
+    public async Task<ActionResult> DeleteEntry(Guid entryId)
+    {
+        var command = new DeleteFoodDiaryEntryCommand { EntryId = entryId };
+        await _mediator.Send(command);
+        return NoContent();
+    }
+}

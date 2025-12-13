@@ -3,7 +3,7 @@ using Fit.Domain.Entities;
 using Fit.Domain.Interfaces;
 using Microsoft.EntityFrameworkCore;
 
-namespace Fit.Infrastucture.Repositories
+namespace Fit.Infrastructure.Repositories
 {
     public class ProductRepository : IProductRepository
     {
@@ -19,6 +19,7 @@ namespace Fit.Infrastucture.Repositories
             return await _fitDbContext.Products
                 .Include(p => p.Micronutrients)
                     .ThenInclude(m => m.MicronutrientDefinition)
+                .Include(p=>p.Servings)
                 .FirstOrDefaultAsync(p => p.Barcode == barCode, ct);
         }
         public async Task<Product?> GetProductByIdAsync(Guid Id, CancellationToken ct = default)
@@ -26,6 +27,7 @@ namespace Fit.Infrastucture.Repositories
             return await _fitDbContext.Products
                 .Include(p => p.Micronutrients)
                     .ThenInclude(m => m.MicronutrientDefinition)
+                 .Include(p => p.Servings)
                 .FirstOrDefaultAsync(p => p.Id == Id, ct);
         }
         public async Task AddAsync(Product product, CancellationToken ct = default)
@@ -36,6 +38,11 @@ namespace Fit.Infrastucture.Repositories
         public Task SaveChangesAsync(CancellationToken ct = default)
         {
             return _fitDbContext.SaveChangesAsync(ct);
+        }
+
+        public async Task<Product?> GetByIdAsync(Guid id, CancellationToken ct = default)
+        {
+            return await GetProductByIdAsync(id, ct);
         }
     }
 }

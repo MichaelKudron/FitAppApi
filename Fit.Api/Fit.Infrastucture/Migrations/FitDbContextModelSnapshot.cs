@@ -8,7 +8,7 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 
 #nullable disable
 
-namespace Fit.Infrastucture.Migrations
+namespace Fit.Infrastructure.Migrations
 {
     [DbContext(typeof(FitDbContext))]
     partial class FitDbContextModelSnapshot : ModelSnapshot
@@ -96,6 +96,62 @@ namespace Fit.Infrastucture.Migrations
                     b.ToTable("ExerciseSets");
                 });
 
+            modelBuilder.Entity("Fit.Domain.Entities.FoodDiaryEntry", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<decimal>("Carbs")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateOnly>("Date")
+                        .HasColumnType("date");
+
+                    b.Property<decimal>("Fat")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<decimal>("Kcal")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<Guid?>("MealId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<decimal?>("MealServings")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<int>("MealType")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Notes")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<decimal?>("ProductAmount")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<Guid?>("ProductId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<decimal>("Protein")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<Guid>("UserId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("MealId");
+
+                    b.HasIndex("ProductId");
+
+                    b.HasIndex("UserId", "Date");
+
+                    b.ToTable("FoodDiaryEntries");
+                });
+
             modelBuilder.Entity("Fit.Domain.Entities.Friendship", b =>
                 {
                     b.Property<int>("Id")
@@ -127,6 +183,71 @@ namespace Fit.Infrastucture.Migrations
                         .IsUnique();
 
                     b.ToTable("Friendships");
+                });
+
+            modelBuilder.Entity("Fit.Domain.Entities.Meal", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Description")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<bool>("IsPublic")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("ServingsCount")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<Guid>("UserId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("Meals");
+                });
+
+            modelBuilder.Entity("Fit.Domain.Entities.MealIngredient", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<decimal>("Amount")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<Guid>("MealId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Notes")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("Order")
+                        .HasColumnType("int");
+
+                    b.Property<Guid>("ProductId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("MealId");
+
+                    b.HasIndex("ProductId");
+
+                    b.ToTable("MealIngredients");
                 });
 
             modelBuilder.Entity("Fit.Domain.Entities.MicronutrientDefinition", b =>
@@ -540,7 +661,7 @@ namespace Fit.Infrastucture.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<decimal>("AmountInGrams")
+                    b.Property<decimal>("AmountInBaseUnits")
                         .HasColumnType("decimal(18,2)");
 
                     b.Property<bool>("IsDefault")
@@ -576,8 +697,8 @@ namespace Fit.Infrastucture.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<bool>("Gender")
-                        .HasColumnType("bit");
+                    b.Property<int>("Gender")
+                        .HasColumnType("int");
 
                     b.Property<bool>("IsEmailConfirmed")
                         .HasColumnType("bit");
@@ -611,37 +732,7 @@ namespace Fit.Infrastucture.Migrations
                     b.ToTable("Users");
                 });
 
-            modelBuilder.Entity("TrainingPlan", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
-
-                    b.Property<string>("Description")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<int>("DurationWeeks")
-                        .HasColumnType("int");
-
-                    b.Property<bool>("IsTemplate")
-                        .HasColumnType("bit");
-
-                    b.Property<string>("Name")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<int>("UserId")
-                        .HasColumnType("int");
-
-                    b.HasKey("Id");
-
-                    b.ToTable("TrainingPlan");
-                });
-
-            modelBuilder.Entity("Workout", b =>
+            modelBuilder.Entity("Fit.Domain.Entities.Workout", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -675,6 +766,36 @@ namespace Fit.Infrastucture.Migrations
                     b.HasIndex("UserId");
 
                     b.ToTable("Workouts");
+                });
+
+            modelBuilder.Entity("TrainingPlan", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("DurationWeeks")
+                        .HasColumnType("int");
+
+                    b.Property<bool>("IsTemplate")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("UserId")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("TrainingPlan");
                 });
 
             modelBuilder.Entity("WorkoutExercise", b =>
@@ -725,6 +846,31 @@ namespace Fit.Infrastucture.Migrations
                     b.Navigation("WorkoutExercise");
                 });
 
+            modelBuilder.Entity("Fit.Domain.Entities.FoodDiaryEntry", b =>
+                {
+                    b.HasOne("Fit.Domain.Entities.Meal", "Meal")
+                        .WithMany()
+                        .HasForeignKey("MealId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("Fit.Domain.Entities.Product", "Product")
+                        .WithMany()
+                        .HasForeignKey("ProductId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("Fit.Domain.Entities.User", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Meal");
+
+                    b.Navigation("Product");
+
+                    b.Navigation("User");
+                });
+
             modelBuilder.Entity("Fit.Domain.Entities.Friendship", b =>
                 {
                     b.HasOne("Fit.Domain.Entities.User", "Addressee")
@@ -742,6 +888,36 @@ namespace Fit.Infrastucture.Migrations
                     b.Navigation("Addressee");
 
                     b.Navigation("Requester");
+                });
+
+            modelBuilder.Entity("Fit.Domain.Entities.Meal", b =>
+                {
+                    b.HasOne("Fit.Domain.Entities.User", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("User");
+                });
+
+            modelBuilder.Entity("Fit.Domain.Entities.MealIngredient", b =>
+                {
+                    b.HasOne("Fit.Domain.Entities.Meal", "Meal")
+                        .WithMany("Ingredients")
+                        .HasForeignKey("MealId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Fit.Domain.Entities.Product", "Product")
+                        .WithMany()
+                        .HasForeignKey("ProductId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Meal");
+
+                    b.Navigation("Product");
                 });
 
             modelBuilder.Entity("Fit.Domain.Entities.ProductMicronutrient", b =>
@@ -774,7 +950,7 @@ namespace Fit.Infrastucture.Migrations
                     b.Navigation("Product");
                 });
 
-            modelBuilder.Entity("Workout", b =>
+            modelBuilder.Entity("Fit.Domain.Entities.Workout", b =>
                 {
                     b.HasOne("TrainingPlan", "TrainingPlan")
                         .WithMany("Workouts")
@@ -799,7 +975,7 @@ namespace Fit.Infrastucture.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("Workout", "Workout")
+                    b.HasOne("Fit.Domain.Entities.Workout", "Workout")
                         .WithMany("WorkoutExercises")
                         .HasForeignKey("WorkoutId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -815,6 +991,11 @@ namespace Fit.Infrastucture.Migrations
                     b.Navigation("WorkoutExercises");
                 });
 
+            modelBuilder.Entity("Fit.Domain.Entities.Meal", b =>
+                {
+                    b.Navigation("Ingredients");
+                });
+
             modelBuilder.Entity("Fit.Domain.Entities.MuscleGroup", b =>
                 {
                     b.Navigation("Exercises");
@@ -827,14 +1008,14 @@ namespace Fit.Infrastucture.Migrations
                     b.Navigation("Servings");
                 });
 
+            modelBuilder.Entity("Fit.Domain.Entities.Workout", b =>
+                {
+                    b.Navigation("WorkoutExercises");
+                });
+
             modelBuilder.Entity("TrainingPlan", b =>
                 {
                     b.Navigation("Workouts");
-                });
-
-            modelBuilder.Entity("Workout", b =>
-                {
-                    b.Navigation("WorkoutExercises");
                 });
 
             modelBuilder.Entity("WorkoutExercise", b =>

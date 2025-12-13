@@ -7,7 +7,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Fit.Infrastucture.Repositories
+namespace Fit.Infrastructure.Repositories
 {
     public class ExerciseSetRepository(FitDbContext dbContext) : IExerciseSetRepository
     {

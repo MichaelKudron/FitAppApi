@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Fit.Domain.Entities;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -18,6 +19,7 @@ namespace FIt.Application.Products.DTOs
         public decimal Fat { get; set; }
         public decimal Carbs { get; set; }
 
+        public List<ProductServing> Servings { get; set; } = new List<ProductServing>();
         public IReadOnlyCollection<MicronutrientDto> Micronutrients { get; set; }
             = Array.Empty<MicronutrientDto>();
     }

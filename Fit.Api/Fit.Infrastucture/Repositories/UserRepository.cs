@@ -8,7 +8,7 @@ using System.Text;
 using System.Threading.Tasks;
 using Fit.Domain.Interfaces;
 
-namespace Fit.Infrastucture.Repositories
+namespace Fit.Infrastructure.Repositories
 {
     public class UserRepository(IFitDbContext fitDbContext) : IUserRepository
     {
@@ -19,8 +19,8 @@ namespace Fit.Infrastucture.Repositories
             _fitDbContext.Users.Add(user);
             await _fitDbContext.SaveChangesAsync(cancellationToken);
         }
-        public async Task<User> GetUSerByEmailAsync(string email)
-            => _fitDbContext.Users.FirstOrDefault(u => u.Email == email);
+        public async Task<User> GetUserByEmailAsync(string email)
+            => await _fitDbContext.Users.FirstOrDefaultAsync(u => u.Email == email);
 
         public async Task<bool> IsEmailUsedAsync(string email)
         => await _fitDbContext.Users.AnyAsync(u=>u.Email == email);
