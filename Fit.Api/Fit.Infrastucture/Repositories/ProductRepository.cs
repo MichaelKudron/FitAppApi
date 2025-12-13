@@ -44,5 +44,14 @@ namespace Fit.Infrastructure.Repositories
         {
             return await GetProductByIdAsync(id, ct);
         }
+
+        public async Task<List<Product>> GetAllAsync(CancellationToken ct = default)
+        {
+            return await _fitDbContext.Products
+                .Include(p => p.Micronutrients)
+                    .ThenInclude(m => m.MicronutrientDefinition)
+                .Include(p => p.Servings)
+                .ToListAsync(ct);
+        }
     }
 }

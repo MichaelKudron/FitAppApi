@@ -45,4 +45,32 @@ public class ProductsController : ControllerBase
             return NotFound();
         return Ok(product);
     }
+
+    /// <summary>
+    /// Pobiera listę wszystkich produktów.
+    /// </summary>
+    [HttpGet]
+    public async Task<IActionResult> GetProducts(CancellationToken ct)
+    {
+        var query = new GetAllProductsQuery();
+        var result = await _mediator.Send(query, ct);
+        return Ok(result);
+    }
+
+    [HttpPut("{id:guid}")]
+    public async Task<IActionResult> UpdateProduct(Guid id, [FromBody] Fit.Application.Products.Commands.UpdateProduct.UpdateProductCommand command, CancellationToken ct)
+    {
+        if (id != command.Id)
+        {
+            return BadRequest("ID mismatch");
+        }
+
+        var result = await _mediator.Send(command, ct);
+        if (!result)
+        {
+            return NotFound();
+        }
+
+        return NoContent();
+    }
 }

@@ -26,4 +26,5 @@ public interface IProductRepository
     /// Pobiera produkt po ID z załadowanymi servingami i mikroskładnikami
     /// </summary>
     Task<Product?> GetByIdAsync(Guid id, CancellationToken ct = default);
+    Task<List<Product>> GetAllAsync(CancellationToken ct = default);
 }

@@ -1,4 +1,5 @@
 using Fit.Application.FoodDiary.Commands.AddDiaryEntry;
+using Fit.Application.FoodDiary.Commands.DeleteDayDiary;
 using Fit.Application.FoodDiary.Commands.DeleteDiaryEntry;
 using Fit.Application.FoodDiary.Commands.UpdateDiaryEntry;
 using Fit.Application.FoodDiary.DTOs;
@@ -60,6 +61,27 @@ public class FoodDiaryController : ControllerBase
     public async Task<ActionResult> DeleteEntry(Guid entryId)
     {
         var command = new DeleteFoodDiaryEntryCommand { EntryId = entryId };
+        await _mediator.Send(command);
+        return NoContent();
+    }
+
+    /// <summary>
+    /// Czyści cały dzień w dzienniku
+    /// </summary>
+    [HttpDelete("day/{date}")]
+    public async Task<ActionResult> ClearDay(DateOnly date)
+    {
+        var userIdString = User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value;
+        if (!Guid.TryParse(userIdString, out var userId))
+        {
+             return Unauthorized();
+        }
+
+        var command = new DeleteDayFoodDiaryEntriesCommand 
+        { 
+            Date = date,
+            UserId = userId
+        };
         await _mediator.Send(command);
         return NoContent();
     }
