@@ -23,6 +23,10 @@ public class FitDbContext : DbContext, IFitDbContext
     public DbSet<MicronutrientDefinition> MicronutrientDefinitions => Set<MicronutrientDefinition>();
     public DbSet<ProductMicronutrient> ProductMicronutrients => Set<ProductMicronutrient>();
 
+    // Dania i dziennik spożycia
+    public DbSet<Meal> Meals => Set<Meal>();
+    public DbSet<MealIngredient> MealIngredients => Set<MealIngredient>();
+    public DbSet<FoodDiaryEntry> FoodDiaryEntries => Set<FoodDiaryEntry>();
 
     public override Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)
         => base.SaveChangesAsync(cancellationToken);
@@ -89,6 +93,49 @@ public class FitDbContext : DbContext, IFitDbContext
         modelBuilder.Entity<Friendship>()
             .HasIndex(f => new { f.RequesterId, f.AddresseeId })
             .IsUnique();
+
+        // Meal configuration
+        modelBuilder.Entity<Meal>()
+            .HasOne(m => m.User)
+            .WithMany()
+            .HasForeignKey(m => m.UserId)
+            .OnDelete(DeleteBehavior.Restrict);
+
+        modelBuilder.Entity<Meal>()
+            .HasMany(m => m.Ingredients)
+            .WithOne(i => i.Meal)
+            .HasForeignKey(i => i.MealId)
+            .OnDelete(DeleteBehavior.Cascade);
+
+        // MealIngredient configuration
+        modelBuilder.Entity<MealIngredient>()
+            .HasOne(i => i.Product)
+            .WithMany()
+            .HasForeignKey(i => i.ProductId)
+            .OnDelete(DeleteBehavior.Restrict);
+
+        // FoodDiaryEntry configuration
+        modelBuilder.Entity<FoodDiaryEntry>()
+            .HasOne(e => e.User)
+            .WithMany()
+            .HasForeignKey(e => e.UserId)
+            .OnDelete(DeleteBehavior.Cascade);
+
+        modelBuilder.Entity<FoodDiaryEntry>()
+            .HasOne(e => e.Product)
+            .WithMany()
+            .HasForeignKey(e => e.ProductId)
+            .OnDelete(DeleteBehavior.Restrict);
+
+        modelBuilder.Entity<FoodDiaryEntry>()
+            .HasOne(e => e.Meal)
+            .WithMany()
+            .HasForeignKey(e => e.MealId)
+            .OnDelete(DeleteBehavior.Restrict);
+
+        // Index dla szybkiego wyszukiwania wpisów użytkownika po dacie
+        modelBuilder.Entity<FoodDiaryEntry>()
+            .HasIndex(e => new { e.UserId, e.Date });
     }
 }
 

@@ -1,5 +1,7 @@
 ﻿using Fit.Domain.Entities;
 
+namespace Fit.Domain.Entities;
+
 public class Workout
 {
     public int Id { get; set; }

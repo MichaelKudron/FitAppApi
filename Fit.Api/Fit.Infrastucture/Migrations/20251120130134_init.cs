@@ -3,7 +3,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 
 #nullable disable
 
-namespace Fit.Infrastucture.Migrations
+namespace Fit.Infrastructure.Migrations
 {
     /// <inheritdoc />
     public partial class Init : Migration

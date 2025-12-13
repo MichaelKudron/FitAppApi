@@ -4,7 +4,6 @@ using Fit.Infrastructure.External.OpenFoodFacts;
 using Fit.Infrastructure.Persistance;
 using Fit.Infrastructure.Repositories;
 using Fit.Infrastructure.Services;
-using Fit.Infrastucture.Repositories;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;

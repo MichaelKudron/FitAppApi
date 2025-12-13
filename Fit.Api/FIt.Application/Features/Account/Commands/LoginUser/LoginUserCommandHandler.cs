@@ -19,7 +19,7 @@ namespace Fit.Application.Features.Account.Commands.LoginUser
 
         public async Task<AuthResponse> Handle(LoginUserCommand request, CancellationToken cancellationToken)
         {
-            var user = await userRepository.GetUSerByEmailAsync(request.email);
+            var user = await userRepository.GetUserByEmailAsync(request.email);
             if (user is null ||
                 !passwordHasher.Verify(request.password, user.PasswordHash)) {
                 throw new Exception($"invalid email or password");

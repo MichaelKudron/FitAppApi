@@ -2,7 +2,7 @@
 
 #nullable disable
 
-namespace Fit.Infrastucture.Migrations
+namespace Fit.Infrastructure.Migrations
 {
     /// <inheritdoc />
     public partial class products2 : Migration

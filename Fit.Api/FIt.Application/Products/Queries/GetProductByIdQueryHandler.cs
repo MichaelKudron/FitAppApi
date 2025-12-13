@@ -1,4 +1,6 @@
-﻿using Fit.Domain.Interfaces;
+﻿using Fit.Domain.Entities;
+using Fit.Domain.Enums;
+using Fit.Domain.Interfaces;
 using FIt.Application.Products.DTOs;
 using FIt.Application.Products.Queries;
 using MediatR;
@@ -16,7 +18,7 @@ public class GetProductByIdQueryHandler(IProductRepository productRepository)
 
         if (product is null)
             return null;
-
+      
         return new ProductDto
         {
             Id = product.Id,
@@ -27,6 +29,7 @@ public class GetProductByIdQueryHandler(IProductRepository productRepository)
             Protein = product.Protein,
             Fat = product.Fat,
             Carbs = product.Carbs,
+            Servings = product.Servings.ToList(),
             Micronutrients = product.Micronutrients
                 .Select(m => new MicronutrientDto
                 {

@@ -20,6 +20,7 @@ namespace FIt.Application.Extensions
             services.AddScoped<IUserContext, UserContext>();
             services.AddScoped<IBarcodeReaderService, BarcodeReaderService>();
             services.AddScoped<IPasswordHasher, PasswordHasher>();
+            services.AddScoped<INutritionCalculationService, NutritionCalculationService>();
 
             services.AddMediatR(cfg => cfg.RegisterServicesFromAssembly(assembly));
             services.AddScoped<IBarcodeReaderService, BarcodeReaderService>();

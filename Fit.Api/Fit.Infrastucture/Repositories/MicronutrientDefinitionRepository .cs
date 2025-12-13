@@ -3,7 +3,7 @@ using Fit.Domain.Entities;
 using Fit.Domain.Interfaces;
 using Microsoft.EntityFrameworkCore;
 
-namespace Fit.Infrastucture.Repositories
+namespace Fit.Infrastructure.Repositories
 {
     public class MicronutrientDefinitionRepository : IMicronutrientDefinitionRepository
     {

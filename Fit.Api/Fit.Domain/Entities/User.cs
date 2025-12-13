@@ -1,4 +1,6 @@
-﻿namespace Fit.Domain.Entities
+﻿using Fit.Domain.Enums;
+
+namespace Fit.Domain.Entities
 {
     public class User
     {
@@ -9,7 +11,7 @@
         public string PasswordHash { get; set; }
         public string? RefreshToken { get; set; }
         public DateTime? RefreshTokenExpires { get; set; }
-        public bool Gender {  get; set; } //1==male 0 == female
+        public Gender Gender { get; set; }
         public bool IsEmailConfirmed { get; set; }
         public bool Visibility { get; set; }
 

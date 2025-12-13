@@ -17,6 +17,10 @@ namespace Fit.Application.Interfaces
         DbSet<MicronutrientDefinition> MicronutrientDefinitions { get; }
         DbSet<ProductMicronutrient> ProductMicronutrients { get; }
 
+        DbSet<FoodDiaryEntry> FoodDiaryEntries { get; }
+        DbSet<Meal> Meals   { get; }
+        DbSet<MealIngredient> MealIngredients { get; }
+
         Task<int> SaveChangesAsync(CancellationToken cancellationToken = default);
 
     }

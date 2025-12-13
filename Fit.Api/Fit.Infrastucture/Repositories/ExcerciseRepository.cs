@@ -3,7 +3,7 @@ using Fit.Domain.Interfaces;
 using Fit.Infrastructure.Persistance;
 using Microsoft.EntityFrameworkCore;
 
-namespace Fit.Infrastucture.Repositories
+namespace Fit.Infrastructure.Repositories
 {
     public class ExcerciseRepository(FitDbContext dbContext) : IExcerciseRepository
     {
