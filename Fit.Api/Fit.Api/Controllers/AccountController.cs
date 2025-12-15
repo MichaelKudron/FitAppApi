@@ -3,6 +3,7 @@ using Fit.Application.Features.Account.DTOs;
 using Microsoft.AspNetCore.Mvc;
 using MediatR;
 using Fit.Application.Features.Account.Commands.LoginUser;
+using Fit.Application.Features.Account.Commands.LoginWithGoogle;
 
 namespace Fit.Api.Controllers
 {
@@ -23,6 +24,12 @@ namespace Fit.Api.Controllers
         {
             var userDto = await sender.Send(loginUserCommand);
             return Ok(userDto);
+        }
+
+        [HttpPost("google-login")]
+        public async Task<ActionResult<AuthResponse>> GoogleLogin([FromBody] LoginWithGoogleCommand command)
+        {
+            return Ok(await sender.Send(command));
         }
         }
     }  

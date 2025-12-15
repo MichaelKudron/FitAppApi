@@ -31,7 +31,7 @@ namespace Fit.Application.Features.Account.Commands.LoginUser
 
             await userRepository.SaveChangesAsync(cancellationToken);
 
-            return new AuthResponse(accessToken, refreshToken);
+            return new AuthResponse(accessToken, refreshToken, user.Name);
 
         }
     }

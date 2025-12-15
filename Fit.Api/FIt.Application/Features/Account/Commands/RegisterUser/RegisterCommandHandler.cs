@@ -42,7 +42,7 @@ namespace Fit.Application.Features.Account.Commands.RegisterUser
             user.RefreshTokenExpires = DateTime.UtcNow.AddDays(30);
             await userRepository.AddUser(user, cancellationToken);
 
-            return new AuthResponse(accessToken, refreshToken);
+            return new AuthResponse(accessToken, refreshToken, user.Name);
         }
        
     }
