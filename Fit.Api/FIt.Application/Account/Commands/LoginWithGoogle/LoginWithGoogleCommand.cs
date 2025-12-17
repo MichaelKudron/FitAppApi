@@ -1,7 +1,7 @@
-using Fit.Application.Features.Account.DTOs;
+using FIt.Application.Account.DTOs;
 using MediatR;
 
-namespace Fit.Application.Features.Account.Commands.LoginWithGoogle
+namespace FIt.Application.Account.Commands.LoginWithGoogle
 {
     public class LoginWithGoogleCommand : IRequest<AuthResponse>
     {

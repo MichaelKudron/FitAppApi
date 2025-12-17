@@ -1,9 +1,9 @@
-﻿using Fit.Application.Features.Account.Commands.RegisterUser;
-using Fit.Application.Features.Account.DTOs;
-using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Mvc;
 using MediatR;
-using Fit.Application.Features.Account.Commands.LoginUser;
-using Fit.Application.Features.Account.Commands.LoginWithGoogle;
+using FIt.Application.Account.DTOs;
+using FIt.Application.Account.Commands.LoginUser;
+using FIt.Application.Account.Commands.LoginWithGoogle;
+using FIt.Application.Account.Commands.RegisterUser;
 
 namespace Fit.Api.Controllers
 {

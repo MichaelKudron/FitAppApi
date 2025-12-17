@@ -1,5 +1,4 @@
-﻿using Fit.Application.Features.Account;
-using Fit.Application.Interfaces;
+﻿using Fit.Application.Interfaces;
 using Fit.Domain.Entities;
 using Fit.Domain.Enums;
 using Fit.Domain.Interfaces;

@@ -1,14 +1,14 @@
-using Fit.Application.Features.Account.DTOs;
 using Fit.Application.Interfaces;
 using Fit.Domain.Entities;
 using Fit.Domain.Interfaces;
+using FIt.Application.Account.DTOs;
 using Google.Apis.Auth;
 using MediatR;
 using System;
 using System.Threading;
 using System.Threading.Tasks;
 
-namespace Fit.Application.Features.Account.Commands.LoginWithGoogle
+namespace FIt.Application.Account.Commands.LoginWithGoogle
 {
     public class LoginWithGoogleCommandHandler(
         IUserRepository userRepository,

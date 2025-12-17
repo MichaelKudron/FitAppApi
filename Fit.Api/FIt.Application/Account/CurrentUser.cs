@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Fit.Application.Features.Account
+namespace FIt.Application.Account
 {
     public record CurrentUser(Guid Id, string Email);
 }

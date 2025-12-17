@@ -798,6 +798,67 @@ namespace Fit.Infrastructure.Migrations
                     b.ToTable("TrainingPlan");
                 });
 
+            modelBuilder.Entity("UserGoal", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<int>("ActivityLevel")
+                        .HasColumnType("int");
+
+                    b.Property<int>("CarbsGrams")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("CardioSessionsPerWeekTarget")
+                        .HasColumnType("int");
+
+                    b.Property<decimal>("CurrentWeightKg")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<int>("FatGrams")
+                        .HasColumnType("int");
+
+                    b.Property<int>("GoalType")
+                        .HasColumnType("int");
+
+                    b.Property<int>("HeightCm")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Notes")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("ProteinGrams")
+                        .HasColumnType("int");
+
+                    b.Property<int>("StepsPerDayTarget")
+                        .HasColumnType("int");
+
+                    b.Property<int>("TargetCalories")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime?>("TargetDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<decimal?>("TargetWeightKg")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<int>("TrainingsPerWeekTarget")
+                        .HasColumnType("int");
+
+                    b.Property<DateTimeOffset>("UpdatedAt")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<Guid>("UserId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("UserGoals");
+                });
+
             modelBuilder.Entity("WorkoutExercise", b =>
                 {
                     b.Property<int>("Id")
@@ -963,6 +1024,17 @@ namespace Fit.Infrastructure.Migrations
                         .IsRequired();
 
                     b.Navigation("TrainingPlan");
+
+                    b.Navigation("User");
+                });
+
+            modelBuilder.Entity("UserGoal", b =>
+                {
+                    b.HasOne("Fit.Domain.Entities.User", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
 
                     b.Navigation("User");
                 });

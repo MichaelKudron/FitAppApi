@@ -20,6 +20,7 @@ namespace Fit.Application.Interfaces
         DbSet<FoodDiaryEntry> FoodDiaryEntries { get; }
         DbSet<Meal> Meals   { get; }
         DbSet<MealIngredient> MealIngredients { get; }
+        DbSet<UserGoal> UserGoals { get; }
 
         Task<int> SaveChangesAsync(CancellationToken cancellationToken = default);
 

@@ -1,4 +1,4 @@
-﻿using Fit.Domain.Constant;
+﻿using Fit.Domain.Enums.Constant;
 namespace Fit.Domain.Entities
 {
     public class Exercise

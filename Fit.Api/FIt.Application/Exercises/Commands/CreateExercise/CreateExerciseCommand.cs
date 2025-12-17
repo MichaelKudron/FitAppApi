@@ -1,4 +1,4 @@
-﻿using Fit.Domain.Constant;
+﻿using Fit.Domain.Enums.Constant;
 using MediatR;
 
 namespace Fit.Application.Exercises.Commands.CreateExercise

@@ -1,5 +1,4 @@
 ﻿using Fit.Domain.Entities;
-using Fit.Application.Features.Account.DTOs;
 using Fit.Application.Interfaces;
 using Fit.Application.Services;
 using MediatR;
@@ -9,8 +8,9 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using Fit.Domain.Interfaces;
+using FIt.Application.Account.DTOs;
 
-namespace Fit.Application.Features.Account.Commands.RegisterUser
+namespace FIt.Application.Account.Commands.RegisterUser
 {
     public class RegisterCommandHandler
         (IUserRepository userRepository,

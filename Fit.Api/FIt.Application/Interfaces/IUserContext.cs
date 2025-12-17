@@ -1,4 +1,4 @@
-﻿using Fit.Application.Features.Account;
+﻿using FIt.Application.Account;
 
 namespace Fit.Application.Interfaces
 {

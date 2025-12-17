@@ -4,12 +4,13 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Fit.Domain.Constant
+namespace Fit.Domain.Enums
 {
-    public enum DifficultyLevel
+    public enum GoalType
     {
-        Beginner,
-        Intermediate,
-        Advanced
+        Maintain = 0,
+        Cut = 1,
+        Bulk = 2,
+        Recomp = 3
     }
 }
