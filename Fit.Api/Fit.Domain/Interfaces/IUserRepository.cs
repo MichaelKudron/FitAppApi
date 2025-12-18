@@ -13,6 +13,8 @@ namespace Fit.Domain.Interfaces
         Task<bool> IsEmailUsedAsync(string email);
         Task<bool> IsPhoneNumberUsedAsync(string phoneNumber);
         Task<User> GetUserByEmailAsync(string email);
+        Task<User> GetUserByIdAsync(Guid id, CancellationToken cancellationToken);
+
         Task SaveChangesAsync(CancellationToken cancellationToken);
     }
 }

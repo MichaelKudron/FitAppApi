@@ -4,6 +4,9 @@ using FIt.Application.Account.DTOs;
 using FIt.Application.Account.Commands.LoginUser;
 using FIt.Application.Account.Commands.LoginWithGoogle;
 using FIt.Application.Account.Commands.RegisterUser;
+using Microsoft.AspNetCore.Authorization;
+using FIt.Application.Account.Commands.ChangePassword;
+using System.Security.Claims;
 
 namespace Fit.Api.Controllers
 {
@@ -24,6 +27,24 @@ namespace Fit.Api.Controllers
         {
             var userDto = await sender.Send(loginUserCommand);
             return Ok(userDto);
+        }
+
+        [HttpPut("change-password")]
+        public async Task<ActionResult<AuthResponse>> ChangePassword(string oldPassword,string newPassword)
+        {
+            var userIdString = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+            if (await sender.Send(
+                new ChangePasswordCommand(
+                 Guid.Parse(userIdString),
+                 newPassword,
+                 oldPassword
+                 
+                )))
+                
+            {
+                return Ok();
+            }
+            return BadRequest();
         }
 
         [HttpPost("google-login")]

@@ -25,7 +25,10 @@ namespace Fit.Infrastructure.Repositories
         public async Task<bool> IsEmailUsedAsync(string email)
         => await _fitDbContext.Users.AnyAsync(u=>u.Email == email);
         public async Task<bool> IsPhoneNumberUsedAsync(string phoneNumber)
-        => await _fitDbContext.Users.AnyAsync(u=>u.PhoneNumber == phoneNumber); 
+        => await _fitDbContext.Users.AnyAsync(u=>u.PhoneNumber == phoneNumber);
+
+        public async Task<User> GetUserByIdAsync(Guid id, CancellationToken cancellationToken)
+          => await _fitDbContext.Users.FirstOrDefaultAsync(u => u.Id == id, cancellationToken);
 
         public async Task SaveChangesAsync(CancellationToken cancellationToken)
         {
