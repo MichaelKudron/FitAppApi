@@ -32,7 +32,9 @@ namespace FIt.Application.Account.Commands.RegisterUser
                 Email  = request.Email,
                 PhoneNumber = request.PhoneNumber,
                 Name = request.Name,
-                 Id = Guid.NewGuid(),
+                Gender = (Fit.Domain.Enums.Gender)request.Gender,
+                DateOfBirth = request.DateOfBirth,
+                Id = Guid.NewGuid(),
                 CreatedAt = DateTime.UtcNow,
                 PasswordHash = passwordHasher.Hash(request.Password)
             };

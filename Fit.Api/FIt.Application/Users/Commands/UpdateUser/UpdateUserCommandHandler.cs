@@ -14,6 +14,8 @@ namespace Fit.Application.Users.Commands.UpdateUser
 
             user.Name = request.Name;
             user.Visibility = request.Visibility;
+            user.Gender = (Fit.Domain.Enums.Gender)request.Gender;
+            user.DateOfBirth = request.DateOfBirth;
             
             await userRepository.SaveChangesAsync(cancellationToken);
             return true;
