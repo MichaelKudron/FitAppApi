@@ -16,5 +16,6 @@ namespace Fit.Domain.Interfaces
         Task<User> GetUserByIdAsync(Guid id, CancellationToken cancellationToken);
 
         Task SaveChangesAsync(CancellationToken cancellationToken);
+        Task DeleteUser(User user, CancellationToken cancellationToken);
     }
 }

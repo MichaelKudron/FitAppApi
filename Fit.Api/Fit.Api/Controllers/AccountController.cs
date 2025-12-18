@@ -5,7 +5,7 @@ using FIt.Application.Account.Commands.LoginUser;
 using FIt.Application.Account.Commands.LoginWithGoogle;
 using FIt.Application.Account.Commands.RegisterUser;
 using Microsoft.AspNetCore.Authorization;
-using FIt.Application.Account.Commands.ChangePassword;
+using Fit.Application.Account.Commands.ChangePassword;
 using System.Security.Claims;
 
 namespace Fit.Api.Controllers

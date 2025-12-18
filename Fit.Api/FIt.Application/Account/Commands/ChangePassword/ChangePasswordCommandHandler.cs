@@ -7,7 +7,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace FIt.Application.Account.Commands.ChangePassword
+namespace Fit.Application.Account.Commands.ChangePassword
 {
     public class ChangePasswordCommandHandler(IPasswordHasher passwordHasher, IUserRepository userRepository) : IRequestHandler<ChangePasswordCommand, bool>
     {
@@ -17,6 +17,7 @@ namespace FIt.Application.Account.Commands.ChangePassword
             if (passwordHasher.Verify(request.OldPassword,user.PasswordHash))
             {
                 user.PasswordHash = passwordHasher.Hash(request.NewPassword);
+                await userRepository.SaveChangesAsync(cancellationToken);
                 return true;
             }
             return false;

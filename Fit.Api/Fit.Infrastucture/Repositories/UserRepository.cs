@@ -36,5 +36,10 @@ namespace Fit.Infrastructure.Repositories
         }
 
        
+        public async Task DeleteUser(User user, CancellationToken cancellationToken)
+        {
+            _fitDbContext.Users.Remove(user);
+            await _fitDbContext.SaveChangesAsync(cancellationToken);
+        }
     }
 }

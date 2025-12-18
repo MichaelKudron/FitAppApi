@@ -5,7 +5,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace FIt.Application.Account.Commands.ChangePassword
+namespace Fit.Application.Account.Commands.ChangePassword
 {
    public class ChangePasswordCommand(Guid userId,string newPassword, string oldPassword) : IRequest<bool> 
     {
