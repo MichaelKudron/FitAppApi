@@ -42,6 +42,7 @@ public static class ServiceCollectionExtension
         services.AddScoped<IMicronutrientDefinitionRepository, MicronutrientDefinitionRepository>();
 
         services.AddScoped<IUserGoalRepository, UserGoalRepository>();
+        services.AddScoped<IUserWeightRepository, UserWeightRepository>();
 
         return services;
     }
