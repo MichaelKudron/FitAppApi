@@ -20,6 +20,7 @@ public class FitDbContext : DbContext, IFitDbContext
     public DbSet<ProductServing> ProductServings => Set<ProductServing>();
 
     public DbSet<UserGoal> UserGoals => Set<UserGoal>();
+    public DbSet<UserWeightHistory> UserWeightHistories => Set<UserWeightHistory>();
 
 
     public DbSet<MicronutrientDefinition> MicronutrientDefinitions => Set<MicronutrientDefinition>();
