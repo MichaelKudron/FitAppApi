@@ -26,7 +26,8 @@ namespace Fit.Application.Friendships.Queries.GetFriends
                     UserId = friend.Id,
                     Name = friend.Name,
                     Email = friend.Email,
-                    FriendsSince = f.AcceptedAt ?? f.CreatedAt
+                    FriendsSince = f.AcceptedAt ?? f.CreatedAt,
+                    AvatarUrl = friend.AvatarUrl
                 };
             });
         }

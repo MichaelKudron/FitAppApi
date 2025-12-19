@@ -10,5 +10,6 @@ namespace Fit.Application.Friendships.DTOs
         public string Email { get; set; } = default!;
         public DateTime RequestDate { get; set; }
         public bool IsIncoming { get; set; } // true if you received it, false if you sent it
+        public string? AvatarUrl { get; set; }
     }
 }

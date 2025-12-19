@@ -14,6 +14,7 @@ namespace Fit.Domain.Entities
         public Gender Gender { get; set; }
         public bool IsEmailConfirmed { get; set; }
         public bool Visibility { get; set; }
+        public string? AvatarUrl { get; set; }
 
         public DateOnly DateOfBirth { get; set; }
         public DateTime CreatedAt { get; set; }

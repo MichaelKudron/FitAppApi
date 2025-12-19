@@ -30,7 +30,8 @@ namespace Fit.Application.Friendships.Queries.GetPendingRequests
                     Name = otherUser.Name,
                     Email = otherUser.Email,
                     RequestDate = f.CreatedAt,
-                    IsIncoming = isIncoming
+                    IsIncoming = isIncoming,
+                    AvatarUrl = otherUser.AvatarUrl
                 };
             });
         }

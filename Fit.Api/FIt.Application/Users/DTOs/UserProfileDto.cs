@@ -11,5 +11,6 @@ namespace Fit.Application.Users.DTOs
         public DateOnly DateOfBirth { get; set; }
         public DateTime CreatedAt { get; set; }
         public bool Visibility { get; set; }
+        public string? AvatarUrl { get; set; }
     }
 }

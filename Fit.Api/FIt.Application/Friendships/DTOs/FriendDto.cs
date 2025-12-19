@@ -6,5 +6,6 @@ namespace Fit.Application.Friendships.DTOs
         public string Name { get; set; } = default!;
         public string Email { get; set; } = default!;
         public DateTime FriendsSince { get; set; }
+        public string? AvatarUrl { get; set; }
     }
 }

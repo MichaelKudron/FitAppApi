@@ -1,7 +1,6 @@
-using Fit.Application;
+ï»¿using Fit.Application;
 using Fit.Infrastructure.Extensions;
 using FIt.Application.Extensions;
-using Microsoft.OpenApi.Models;
 using Microsoft.OpenApi.Models;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -13,7 +12,7 @@ builder.Services.AddSwaggerGen(c =>
 {
     c.SwaggerDoc("v1", new OpenApiInfo { Title = "Fit API", Version = "v1" });
 
-    // DEFINICJA JWT (to robi k³ódkê)
+    // DEFINICJA JWT (to robi kÅ‚Ã³dkÄ™)
     c.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme
     {
         Name = "Authorization",
@@ -21,10 +20,10 @@ builder.Services.AddSwaggerGen(c =>
         Scheme = "Bearer",
         BearerFormat = "JWT",
         In = ParameterLocation.Header,
-        Description = "Wpisz token w formacie: **Bearer {twój_token}**"
+        Description = "Wpisz token w formacie: **Bearer {twÃ³j_token}**"
     });
 
-    // Wymaganie, ¿eby Swagger do³¹cza³ ten schemat do ¿¹dañ
+    // Wymaganie, Å¼eby Swagger doÅ‚Ä…czaÅ‚ ten schemat do Å¼Ä…daÅ„
     c.AddSecurityRequirement(new OpenApiSecurityRequirement
     {
         {
@@ -54,7 +53,6 @@ builder.Services.AddCors(options =>
     });
 });
 
-var connStr = builder.Configuration.GetConnectionString("Default");
 var app = builder.Build();
 
 if (app.Environment.IsDevelopment())
@@ -66,6 +64,8 @@ if (app.Environment.IsDevelopment())
 app.UseHttpsRedirection();
 
 app.UseCors("AllowAll");
+
+app.UseStaticFiles();
 
 app.UseAuthentication();
 app.UseAuthorization();

@@ -21,7 +21,8 @@ namespace Fit.Application.Users.Queries.SearchUsers
                 {
                     UserId = u.Id,
                     Name = u.Name,
-                    Email = u.Email
+                    Email = u.Email,
+                    AvatarUrl = u.AvatarUrl
                 })
                 .ToListAsync(cancellationToken);
 

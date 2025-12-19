@@ -40,7 +40,8 @@ namespace Fit.Application.Activity.Queries.GetActivityFeed
                     ExerciseCount = w.WorkoutExercises.Count,
                     TotalVolume = w.WorkoutExercises
                         .SelectMany(we => we.ExerciseSets)
-                        .Sum(s => s.Reps * (s.Weight > 0 ? s.Weight : (s.TargetWeight ?? 0)))
+                        .Sum(s => s.Reps * (s.Weight > 0 ? s.Weight : (s.TargetWeight ?? 0))),
+                    AvatarUrl = w.User.AvatarUrl
                 })
                 .ToListAsync(cancellationToken);
 

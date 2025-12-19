@@ -8,5 +8,6 @@ namespace Fit.Application.Activity.DTOs
         public DateTime WorkoutDate { get; set; }
         public decimal TotalVolume { get; set; }
         public int ExerciseCount { get; set; }
+        public string? AvatarUrl { get; set; }
     }
 }

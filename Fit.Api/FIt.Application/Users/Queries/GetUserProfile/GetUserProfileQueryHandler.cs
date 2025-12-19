@@ -24,7 +24,8 @@ namespace Fit.Application.Users.Queries.GetUserProfile
                 Gender = user.Gender.ToString().ToLower(),
                 DateOfBirth = user.DateOfBirth,
                 CreatedAt = user.CreatedAt,
-                Visibility = user.Visibility
+                Visibility = user.Visibility,
+                AvatarUrl = user.AvatarUrl
             };
         }
     }
