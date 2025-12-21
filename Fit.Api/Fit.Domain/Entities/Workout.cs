@@ -17,6 +17,7 @@ public class Workout
     public ICollection<WorkoutExercise> WorkoutExercises { get; set; }
 
     public bool IsCompleted { get; set; } = true;
+    public bool IsSharedPending { get; set; } = false;
     public int? TrainingPlanId { get; set; }
     public TrainingPlan TrainingPlan { get; set; }
 }

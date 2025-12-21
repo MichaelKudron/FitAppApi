@@ -11,5 +11,6 @@ namespace Fit.Application.Workouts.Queries.GetWorkouts
         public DateTime? StartDate { get; set; }
         public DateTime? EndDate { get; set; }
         public bool? IsCompleted { get; set; }
+        public bool? IsSharedPending { get; set; }
     }
 }
