@@ -33,8 +33,15 @@ namespace Fit.Api.Controllers
                 return Unauthorized(); 
             }
 
-            await sender.Send(command);
-            return Created();
+            try
+            {
+                await sender.Send(command);
+                return Created();
+            }
+            catch (InvalidOperationException ex)
+            {
+                return BadRequest(new { message = ex.Message });
+            }
         }
 
         [HttpGet]
@@ -63,8 +70,15 @@ namespace Fit.Api.Controllers
                 SharerId = userId
             };
 
-            await sender.Send(command);
-            return Ok(new { message = "Plan shared successfully" });
+            try
+            {
+                await sender.Send(command);
+                return Ok(new { message = "Plan shared successfully" });
+            }
+            catch (InvalidOperationException ex)
+            {
+                return BadRequest(new { message = ex.Message });
+            }
         }
 
         [HttpPost("{workoutId}/accept")]
@@ -80,8 +94,15 @@ namespace Fit.Api.Controllers
                 UserId = userId
             };
 
-            await sender.Send(command);
-            return Ok(new { message = "Plan accepted successfully" });
+            try
+            {
+                await sender.Send(command);
+                return Ok(new { message = "Plan accepted successfully" });
+            }
+            catch (InvalidOperationException ex)
+            {
+                return BadRequest(new { message = ex.Message });
+            }
         }
 
         [HttpPost("{workoutId}/reject")]
@@ -97,8 +118,15 @@ namespace Fit.Api.Controllers
                 UserId = userId
             };
 
-            await sender.Send(command);
-            return Ok(new { message = "Plan rejected successfully" });
+            try
+            {
+                await sender.Send(command);
+                return Ok(new { message = "Plan rejected successfully" });
+            }
+            catch (InvalidOperationException ex)
+            {
+                return BadRequest(new { message = ex.Message });
+            }
         }
 
         [HttpPut("{id}/settings")]
@@ -138,10 +166,17 @@ namespace Fit.Api.Controllers
                 BackgroundImageUrl = backgroundUrl
             };
 
-            var result = await sender.Send(command);
-            if (!result) return NotFound();
+            try
+            {
+                var result = await sender.Send(command);
+                if (!result) return NotFound();
 
-            return Ok(new { backgroundUrl });
+                return Ok(new { backgroundUrl });
+            }
+            catch (InvalidOperationException ex)
+            {
+                return BadRequest(new { message = ex.Message });
+            }
         }
     }
 }
