@@ -29,6 +29,7 @@ namespace Fit.Application.Workouts.Commands.CreateWorkout
                 WorkoutDate = request.WorkoutDate,
                 UserId = request.UserId,
                 IsCompleted = request.IsCompleted,
+                BackgroundImageUrl = request.BackgroundImageUrl,
                 WorkoutExercises = new List<WorkoutExercise>()
             };
 

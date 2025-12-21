@@ -10,6 +10,7 @@ namespace Fit.Application.Workouts.Commands.CreateWorkout
         public DateTime WorkoutDate { get; set; }
         public Guid UserId { get; set; }
         public bool IsCompleted { get; set; } = true;
+        public string? BackgroundImageUrl { get; set; }
         public List<CreateWorkoutExerciseDto> Exercises { get; set; } = new();
     }
 }
