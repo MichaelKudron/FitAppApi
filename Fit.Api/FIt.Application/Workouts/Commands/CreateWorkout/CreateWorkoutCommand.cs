@@ -9,6 +9,7 @@ namespace Fit.Application.Workouts.Commands.CreateWorkout
         public int DurationMinutes { get; set; }
         public DateTime WorkoutDate { get; set; }
         public Guid UserId { get; set; }
+        public bool IsCompleted { get; set; } = true;
         public List<CreateWorkoutExerciseDto> Exercises { get; set; } = new();
     }
 }

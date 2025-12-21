@@ -15,6 +15,7 @@ namespace Fit.Application.Workouts.Commands.CreateWorkout
                 DurationMinutes = request.DurationMinutes,
                 WorkoutDate = request.WorkoutDate,
                 UserId = request.UserId,
+                IsCompleted = request.IsCompleted,
                 WorkoutExercises = new List<WorkoutExercise>()
             };
 

@@ -10,6 +10,6 @@ namespace Fit.Domain.Interfaces
     {
         Task CreateAsync(Workout workout);
         // Pobieranie po UserId
-        Task<IEnumerable<Workout>> GetByUserIdAsync(Guid userId, DateTime? startDate, DateTime? endDate, CancellationToken cancellationToken);
+        Task<IEnumerable<Workout>> GetByUserIdAsync(Guid userId, DateTime? startDate, DateTime? endDate, bool? isCompleted, CancellationToken cancellationToken);
     }
 }

@@ -16,7 +16,7 @@ public class Workout
 
     public ICollection<WorkoutExercise> WorkoutExercises { get; set; }
 
-    //klucz obcy do trainig plan
+    public bool IsCompleted { get; set; } = true;
     public int? TrainingPlanId { get; set; }
     public TrainingPlan TrainingPlan { get; set; }
 }

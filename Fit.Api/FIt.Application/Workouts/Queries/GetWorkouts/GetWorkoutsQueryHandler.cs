@@ -13,7 +13,7 @@ namespace Fit.Application.Workouts.Queries.GetWorkouts
     {
         public async Task<IEnumerable<WorkoutDto>> Handle(GetWorkoutsQuery request, CancellationToken cancellationToken)
         {
-            var workouts = await workoutRepository.GetByUserIdAsync(request.UserId, request.StartDate, request.EndDate, cancellationToken);
+            var workouts = await workoutRepository.GetByUserIdAsync(request.UserId, request.StartDate, request.EndDate, request.IsCompleted, cancellationToken);
 
             if (workouts == null) return new List<WorkoutDto>();
 

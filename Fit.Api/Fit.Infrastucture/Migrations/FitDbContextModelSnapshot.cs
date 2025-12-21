@@ -766,6 +766,9 @@ namespace Fit.Infrastructure.Migrations
                     b.Property<int>("DurationMinutes")
                         .HasColumnType("int");
 
+                    b.Property<bool>("IsCompleted")
+                        .HasColumnType("bit");
+
                     b.Property<string>("Name")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
@@ -773,7 +776,7 @@ namespace Fit.Infrastructure.Migrations
                     b.Property<string>("Notes")
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<int?>("TrainingPlanId")
+                    b.Property<int>("TrainingPlanId")
                         .HasColumnType("int");
 
                     b.Property<Guid>("UserId")
@@ -1038,7 +1041,9 @@ namespace Fit.Infrastructure.Migrations
                 {
                     b.HasOne("TrainingPlan", "TrainingPlan")
                         .WithMany("Workouts")
-                        .HasForeignKey("TrainingPlanId");
+                        .HasForeignKey("TrainingPlanId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
 
                     b.HasOne("Fit.Domain.Entities.User", "User")
                         .WithMany()

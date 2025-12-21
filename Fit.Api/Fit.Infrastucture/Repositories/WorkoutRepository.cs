@@ -18,7 +18,7 @@ namespace Fit.Infrastructure.Repositories
             await dbContext.SaveChangesAsync();
         }
 
-        public async Task<IEnumerable<Workout>> GetByUserIdAsync(Guid userId, DateTime? startDate, DateTime? endDate, CancellationToken cancellationToken)
+        public async Task<IEnumerable<Workout>> GetByUserIdAsync(Guid userId, DateTime? startDate, DateTime? endDate, bool? isCompleted, CancellationToken cancellationToken)
         {
             var query = dbContext.Workouts
                 .Where(w => w.UserId == userId)
@@ -27,6 +27,11 @@ namespace Fit.Infrastructure.Repositories
                 .Include(w => w.WorkoutExercises)
                     .ThenInclude(we => we.Exercise)
                 .AsQueryable();
+
+            if (isCompleted.HasValue)
+            {
+                query = query.Where(w => w.IsCompleted == isCompleted.Value);
+            }
 
             if (startDate.HasValue)
             {
