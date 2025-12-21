@@ -9,25 +9,10 @@ namespace Fit.Application.Workouts.Commands.CreateWorkout
     {
         public async Task Handle(CreateWorkoutCommand request, CancellationToken cancellationToken)
         {
-            // Duplicate check
-            bool exists;
-            if (request.IsCompleted)
-            {
-                // For completed workouts, check if one with the same name was saved today
-                var today = DateTime.UtcNow.Date;
-                exists = await context.Workouts.AnyAsync(w => 
-                    w.UserId == request.UserId && 
-                    w.Name == request.Name && 
-                    w.IsCompleted == true && 
-                    w.WorkoutDate >= today && w.WorkoutDate < today.AddDays(1), 
-                    cancellationToken);
-                
-                if (exists) throw new InvalidOperationException($"Trening o nazwie '{request.Name}' został już dzisiaj zapisany.");
-            }
-            else
+            if (!request.IsCompleted)
             {
                 // For plans, names must be unique
-                exists = await context.Workouts.AnyAsync(w => 
+                var exists = await context.Workouts.AnyAsync(w => 
                     w.UserId == request.UserId && 
                     w.Name == request.Name && 
                     w.IsCompleted == false, 
