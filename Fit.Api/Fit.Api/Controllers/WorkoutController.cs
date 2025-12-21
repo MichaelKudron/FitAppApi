@@ -2,6 +2,7 @@
 using Fit.Application.Workouts.Commands.ShareWorkoutPlan;
 using Fit.Application.Workouts.Commands.AcceptSharedPlan;
 using Fit.Application.Workouts.Commands.RejectSharedPlan;
+using Fit.Application.Workouts.Commands.UpdateWorkoutSettings;
 using Fit.Application.Workouts.DTOs;
 using Fit.Application.Workouts.Queries.GetWorkouts;
 using MediatR;
@@ -13,7 +14,7 @@ namespace Fit.Api.Controllers
 {
     [ApiController]
     [Route("[Controller]")]
-    public class WorkoutController(ISender sender) : ControllerBase
+    public class WorkoutController(ISender sender, IWebHostEnvironment env) : ControllerBase
     {
         [HttpPost]
         [Authorize]
@@ -98,6 +99,49 @@ namespace Fit.Api.Controllers
 
             await sender.Send(command);
             return Ok(new { message = "Plan rejected successfully" });
+        }
+
+        [HttpPut("{id}/settings")]
+        [Authorize]
+        public async Task<ActionResult> UpdateSettings(int id, [FromForm] string name, IFormFile? background)
+        {
+            var userIdString = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+            if (!Guid.TryParse(userIdString, out var userId)) return Unauthorized();
+
+            string? backgroundUrl = null;
+            if (background != null && background.Length > 0)
+            {
+                if (!background.ContentType.StartsWith("image/"))
+                    return BadRequest("Only images are allowed.");
+
+                var webRootPath = env.WebRootPath ?? Path.Combine(Directory.GetCurrentDirectory(), "wwwroot");
+                var backgroundsPath = Path.Combine(webRootPath, "workout-backgrounds");
+                if (!Directory.Exists(backgroundsPath)) Directory.CreateDirectory(backgroundsPath);
+
+                var extension = Path.GetExtension(background.FileName);
+                var fileName = $"workout_{id}_{DateTime.UtcNow.Ticks}{extension}";
+                var filePath = Path.Combine(backgroundsPath, fileName);
+
+                using (var stream = new FileStream(filePath, FileMode.Create))
+                {
+                    await background.CopyToAsync(stream);
+                }
+
+                backgroundUrl = $"/workout-backgrounds/{fileName}";
+            }
+
+            var command = new UpdateWorkoutSettingsCommand
+            {
+                WorkoutId = id,
+                UserId = userId,
+                Name = name,
+                BackgroundImageUrl = backgroundUrl
+            };
+
+            var result = await sender.Send(command);
+            if (!result) return NotFound();
+
+            return Ok(new { backgroundUrl });
         }
     }
 }

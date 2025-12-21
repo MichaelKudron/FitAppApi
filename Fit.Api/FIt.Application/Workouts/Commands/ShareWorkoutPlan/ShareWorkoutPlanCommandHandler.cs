@@ -27,6 +27,7 @@ namespace Fit.Application.Workouts.Commands.ShareWorkoutPlan
                 IsSharedPending = true, // Wait for approval
                 WorkoutDate = DateTime.UtcNow,
                 DurationMinutes = originalWorkout.DurationMinutes,
+                BackgroundImageUrl = originalWorkout.BackgroundImageUrl,
                 Notes = $"Udostępniono przez użytkownika o ID: {request.SharerId}",
                 WorkoutExercises = new List<WorkoutExercise>()
             };

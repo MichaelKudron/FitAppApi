@@ -23,6 +23,7 @@ namespace Fit.Application.Workouts.Queries.GetWorkouts
                 Id = w.Id,
                 Name = w.Name ?? "Bez nazwy",
                 Date = w.WorkoutDate,
+                BackgroundImageUrl = w.BackgroundImageUrl,
                 ExercisesCount = w.WorkoutExercises?.Count ?? 0,
                 Exercises = w.WorkoutExercises?.Select(e => new WorkoutExerciseDto
                 {

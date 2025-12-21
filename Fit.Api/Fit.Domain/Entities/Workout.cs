@@ -18,6 +18,7 @@ public class Workout
 
     public bool IsCompleted { get; set; } = true;
     public bool IsSharedPending { get; set; } = false;
+    public string? BackgroundImageUrl { get; set; }
     public int? TrainingPlanId { get; set; }
     public TrainingPlan TrainingPlan { get; set; }
 }
