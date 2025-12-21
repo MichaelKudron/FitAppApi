@@ -3,6 +3,7 @@ using Fit.Application.Workouts.Commands.ShareWorkoutPlan;
 using Fit.Application.Workouts.Commands.AcceptSharedPlan;
 using Fit.Application.Workouts.Commands.RejectSharedPlan;
 using Fit.Application.Workouts.Commands.UpdateWorkoutSettings;
+using Fit.Application.Workouts.Commands.DeleteWorkout;
 using Fit.Application.Workouts.DTOs;
 using Fit.Application.Workouts.Queries.GetWorkouts;
 using MediatR;
@@ -177,6 +178,19 @@ namespace Fit.Api.Controllers
             {
                 return BadRequest(new { message = ex.Message });
             }
+        }
+
+        [HttpDelete("{id}")]
+        [Authorize]
+        public async Task<ActionResult> Delete(int id)
+        {
+            var userIdString = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+            if (!Guid.TryParse(userIdString, out var userId)) return Unauthorized();
+
+            var result = await sender.Send(new DeleteWorkoutCommand(id, userId));
+            if (!result) return NotFound();
+
+            return NoContent();
         }
     }
 }
